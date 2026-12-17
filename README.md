@@ -9,7 +9,14 @@ GM ana ajandır. Adı olan her NPC'yi kendi alt ajanı oynar ve o ajan yalnızca
 2. Açılışta çıkan "bu klasöre güveniyor musun" sorusunu **kabul et**. Kabul etmezsen gizlilik hook'u ve izinler devreye girmez.
 3. Senaryo kartını yapıştır; oyun başlar.
 
-**Bulut (web/mobil) oturumu da çalışır.** Tek fark şu: GM her sahne sonunda oyun durumunu oturumun dalına commit edip iter (`scripts/kaydet.sh`). Böylece konteyner geri alınsa da durum kaybolmaz. Yerel CLI'da dosyalar zaten diskte kaldığı için bu adım hiçbir şey yapmaz.
+**Bulut (web/mobil) oturumu da çalışır.**
+- Yeni bir bulut sohbeti önceki sohbetlerin konuşmasını bağlama almaz. Repoyu sıfırdan klonlar ve yalnızca CLAUDE.md ile kural dosyalarını yükler (yaklaşık 35-40 bin token).
+- GM her sahne sonunda oyun durumunu o sohbetin dalına commit edip iter (`scripts/kaydet.sh`). Böylece konteyner geri alınsa da durum kaybolmaz.
+- `/kayıt` bloğuna kaydın hangi dalda olduğu yazılır (`kayıt dalı:`). Yeni sohbette `/devam` bu satırı görünce oyun durumunu ve NPC hafızalarını o daldan geri getirir (`scripts/geri_yukle.sh`).
+
+Yerel CLI'da dosyalar diskte kaldığı için kaydetme ve geri getirme adımları bir şey yapmaz.
+
+**Bağlam:** `.claude/settings.json` içindeki `autoCompactWindow: 650000` ayarı, sohbetin 650 bin token'a kadar özetlenmeden sürmesini sağlar. Bu değer modelin bağlam penceresini aşamaz.
 
 ## Komutlar
 

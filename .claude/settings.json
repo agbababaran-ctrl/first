@@ -1,4 +1,5 @@
 {
+  "autoCompactWindow": 650000,
   "hooks": {
     "PreToolUse": [
       {
@@ -20,7 +21,8 @@
       "Read(./npc/**)",
       "Edit(./npc/**)",
       "Bash(bash scripts/kaydet.sh)",
-      "Bash(bash scripts/yeni_oyun.sh)"
+      "Bash(bash scripts/yeni_oyun.sh)",
+      "Bash(bash scripts/geri_yukle.sh:*)"
     ]
   }
 }

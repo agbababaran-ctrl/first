@@ -1,0 +1,7 @@
+# Oyun durumu: her oyun kendi sohbetinde kurulur.
+# Bulut oturumunda scripts/kaydet.sh bunlari zorla ekler.
+/oyun/
+/npc/
+/arsiv/
+.claude/hooks/.baglar/
+__pycache__/

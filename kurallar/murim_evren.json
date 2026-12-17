@@ -1,0 +1,839 @@
+{
+ "sistem_bilgisi": {
+  "versiyon": "5.1.1",
+  "tanim": "Murim evreni: guc, alem, inceleme, toplum ve savas kurallari. Senaryodan bagimsizdir.",
+  "degisiklik_notu": "v5.0 (24 Alemli Sistem): Merdiven 0-15'ten 0-24'e (25 basamak) genisletildi. 4 ana katman: 1-12 Kaynak Agirlikli, 13-16 Aydinlanma / Doga Katmani, 17-20 Kutsal Alemler (16->17 varlik turu kirilmasi), 21-24 Varolus / Koken Katmani. 4. alem adi Qi Tasmasi olarak guncellendi; 11-12 (Cevher, Gok Kapisi), 13-16 (Goksel Enginlik, Gok ve Yer, Alem Muhru, Kutsal Esik), 17-20 (Yaratilis, Bosluk, Yasa, Kutsal Hukumdar), 21-24 (Kader Hakimi, Ebediyet, Kadim Koken, Tanri) olarak yerlestirildi. Guc carpani (alem basi 15 kat, kademe 1->9 4 kat) korundu; teknik esikler (onarim 12, cift dal 13+, kutsal kirilma/kehanet/yaslanma 17, bedensiz ruh 18, uzuv yenileme 19) yeni katmanlara kaydirildi. Merkez tavani 10-12'ye, koruyucu tarikatlari 13-14'e cikti; Kenar (4), Tasra (6), Ic (7) tavanlari ve 8. Alem Oze Donme hurmeti korundu. Ust alem nadirlik piramidi genisletildi: 24. alemde yuzlerce Tanri vardir, alt alemlerin cogu habersizdir; Tanrilar yalnizca daha ust bir varlikla oldurulebilir, denkleri birbirini muhurler.",
+  "baglayicilik": "Bu dosyadaki kurallar %100 baglayicidir. Anlati gerekcesiyle esnetilemez.",
+  "ek_notu": "v5.1.1: murim_gm_ek_gerceklik_1 dosyasindaki toplumsal_katman ekleri (suc_ve_cezasizlik, haber_bozulmasi) bu dosyaya islendi."
+ },
+ "temel_yapi": {
+  "alem_araligi": "0'dan 24'e kadar 25 basamak. Tek bir evren, tek bir merdiven; olumlu/olumsuz ayrimi yoktur.",
+  "kademe": "Her alem 1'den 9'a kadar kademeye bolunur. 9. kademe o alemin zirvesidir.",
+  "katmanlar": {
+   "0_alem": "Olumlu (Qi yok).",
+   "1_12_alem": "Kaynak Agirlikli Katman. Yukseliş kaynak ve zamanla saglanir; 12. alem (Gok Kapisi) kaynakla cikilabilen son duraktir.",
+   "13_16_alem": "Aydinlanma / Doga Katmani. Aydinlanma ve ayni dereceli kaynak birlikte sarttir; guc yikimla degil doga olcegiyle olculur.",
+   "17_20_alem": "Kutsal Alemler. 16'dan 17'ye gecis guc farki degil varlik turu kirilmasidir; dantian ve cekirdek organ olmaktan cikar, olcu yasa duzeyine doner.",
+   "21_24_alem": "Varolus / Koken Katmani. Cografi olcek degil ontolojik olcek buyur: kader, zaman akisi, varlik-yokluk koku ve 24. alemde Tanrilar."
+  },
+  "guc_olcegi": {
+   "kural": "Guc olumlu sayisiyla olculmez. Ayni kisi baz alindiginda bir alemin 1. kademesinden bir ust alemin 1. kademesine ham guc yaklasik 15 kat artar; iki alem yaklasik 225 kat eder. Ustune alemin yeni yetenekleri eklenir. Gercek fark kisiye gore degisir: yetenek, teknik ve temel bu oranlari kaydirir. Olcu alani (yikim, menzil, dayaniklilik, hareket) bu gucun dunyada gorunen etkisidir ve ham gucle dogrusal buyumez; her alemin olculeri alemler tablosundadir.",
+   "kademe": "Ayni kisi baz alindiginda bir alemin 9. kademesi 1. kademesinin yaklasik 4 katidir; gercek fark yetenek ve teknige gore degisir. Esikte ham guc yaklasik 3,75 kat sicrar ve ustune alemin yeni yetenekleri gelir; alem_farki'nin ezici olmasinin sebebi bu ikisinin birlesimidir.",
+   "olumluler": "Olumlu kalabalik yetisimciye karsi bir guc degil bir engeldir. guc_farki_kurallari olumlulere de aynen isler: 1. alemdekine yuzeysel yara acabilir ama yenemez, 2. alem ve ustune yara acamaz. Sayi bu farki kapatmaz; tek istisna fark_kapatma_araclari > formasyon. Devletlerin ordularini yetistirmesinin sebebi budur (bkz. toplumsal_katman > ordu).",
+   "ust_katmanlar": "13-16. alemlerde olcu doga olcegine, 17-20. alemlerde (Kutsal Alemler) yasaya, 21-24. alemlerde (Varolus/Koken) ontolojik ilkelere doner. 17. alemden itibaren olcu alani yoktur."
+  },
+  "capa_noktalari": {
+   "0_alem": "Qi yoktur. Sadece et ve tecrube. Dunyanin ezici cogunlugu buradadir.",
+   "1_alem": "Qi ilk kez bedene girer ve beden siradan insanin sinirini asar. Olumlu silahi ona yalnizca yuzeysel yara acabilir.",
+   "12_alem": "Gok Kapisi. Kaynak ve zamanla ulasilabilen son basamak; merkez imparatorluklarin zirvesi.",
+   "13_alem": "Goksel Enginlik. Ilk aydinlanma; guc doga olcegine cikar.",
+   "17_alem": "Yaratilis. Kutsal Alemlerin ilki; varlik turu kirilmasi. Altindaki hicbir alem ona kalici zarar veremez.",
+   "21_alem": "Kader Hakimi. Varolus / Koken katmaninin girisi; kader baglarina dokunulur.",
+   "24_alem": "Tanri. Mutlak zirve. Dunya/evren genelinde yuzlerce Tanri vardir ancak alt alemlerin cogu habersizdir. Bir Tanri'yi oldurmek icin daha ust seviyede bir varlik gerekir; denkler birbirini ancak muhurler."
+  },
+  "bolge_notu": "Alem olcusu mutlaktir, toplumsal agirligi goreli. Ayni alem bir yerde efsane, baska yerde hizmetkardir. bkz. olcek_ve_nadirlik > bolgeler.",
+  "kutsal_alemler": "17-20. alemler kutsal alemler olarak anilir. Adin sebebi 16'dan 17'ye kirilmadir: bu esikten sonrasi guc farki degil varlik turu farkidir."
+ },
+ "alemler": [
+  {
+   "no": 0,
+   "isim": "Siradan",
+   "katman": "olumlu",
+   "ozellik": "Qi yok. Kademeler bedenin egitimi: koylu, asker, usta savasci. 9. kademedeki biri iki sira adami yener, ucten kacar."
+  },
+  {
+   "no": 1,
+   "isim": "Temel Kurma",
+   "katman": "kaynak",
+   "ozellik": "Qi ilk kez bedene girer ve alt dantianda bir temel kurar; beden siradan insanin sinirini ilk kez asar. Temel burada kurulur ve sonraki her alem atlayisinda ya saglamlasir ya zayiflar.",
+   "olcu": {
+    "yikim": "Yumrukla tas catlatir.",
+    "menzil": "Temas.",
+    "dayaniklilik": "Aclik ve soguga haftalarca dayanir. Olumlu silahi yalnizca yuzeysel yara acar.",
+    "hareket": "Kisa mesafede kosan ati yakalar."
+   }
+  },
+  {
+   "no": 2,
+   "isim": "Uyanis",
+   "katman": "kaynak",
+   "ozellik": "Temeldeki Qi uyanir ve bedenin tamamina akar; kas ve tendon Qi ile dokunur.",
+   "olcu": {
+    "yikim": "Ciplak elle kalkan ve kapi parcalar.",
+    "menzil": "Temas; firlattigi tas ok gibi gider.",
+    "dayaniklilik": "Olumlu eli ve silahi artik yara acamaz. Kis ortasinda acikta uyur.",
+    "hareket": "Catidan catiya kosar, havadaki oku yakalar."
+   }
+  },
+  {
+   "no": 3,
+   "isim": "Kemik Sertlestirme",
+   "katman": "kaynak",
+   "ozellik": "Qi kemige isler; beden bir silah gibi sertlesir.",
+   "olcu": {
+    "yikim": "Silaha aktarilan Qi zirhi ve kalkani birlikte keser; kaya yarar.",
+    "menzil": "Silahin ucundan birkac adim.",
+    "dayaniklilik": "Yikilan duvarin altindan kalkar. Kirik kemik bir haftada kaynar.",
+    "hareket": "Dortnala giden ati gecer, surun ustune sicrar."
+   }
+  },
+  {
+   "no": 4,
+   "isim": "Qi Tasmasi",
+   "katman": "kaynak",
+   "ozellik": "Qi bedene sigmaz, disariya tasar; dokunmadan vurur.",
+   "olcu": {
+    "yikim": "Sur kapisini kirar, tas duvar yikar.",
+    "menzil": "On adimdan dogrudan vurus; kilic ruzgari elli adim.",
+    "dayaniklilik": "Yangin ve bogulma saatlerce islemez.",
+    "hareket": "Duvara kosarak tirmanir, atli kuryeyi geride birakir."
+   }
+  },
+  {
+   "no": 5,
+   "isim": "Nur",
+   "katman": "kaynak",
+   "ozellik": "Qi saflasip isir, teknikler kalicilasir. Temel farki bu alemden sonra dovuste keskinlesir.",
+   "olcu": {
+    "yikim": "Tek bir teknigi bir sokagi supurur, bir evi yikar.",
+    "menzil": "Yuz elli adim.",
+    "dayaniklilik": "Agir yaralari gunler icinde kapatir; dusen kaya kalici zarar vermez.",
+    "hareket": "Su ustunde kosar."
+   }
+  },
+  {
+   "no": 6,
+   "isim": "Ruh Uyanisi",
+   "katman": "kaynak",
+   "ozellik": "Qi katilasir, neredeyse tukenmez; teknikler ucuzlar. Ruh ilk kez kendini hisseder ama bedene hukmedemez. Algi bu alemle acilmaz; Qi'den ve alemden bagimsizdir (bkz. inceleme_sistemi > algi).",
+   "olcu": {
+    "yikim": "Bir kale duvarini yikar.",
+    "menzil": "Bes yuz adim.",
+    "dayaniklilik": "Haftalarca yemeksiz ve susuz kalir; kusatma tasi onu yere dusurur, kirmaz.",
+    "hareket": "Havada birkac adim atar."
+   }
+  },
+  {
+   "no": 7,
+   "isim": "Ruh Birlesimi",
+   "katman": "kaynak",
+   "ozellik": "Ruh bedenle birlesir. Inceleme burada gercek bir silah olur: menzili algi erimine kadar genisler ve uykuda da isler. Algiyi bu alem acmaz; algi Qi'den bagimsizdir (bkz. inceleme_sistemi > algi).",
+   "olcu": {
+    "yikim": "Bir mahalleyi yikar.",
+    "menzil": "Iki li.",
+    "dayaniklilik": "Beden uykuda bile gelen darbeye kendiliginden hazirlanir.",
+    "hareket": "Havada bir sure durur."
+   }
+  },
+  {
+   "no": 8,
+   "isim": "Oze Donme",
+   "katman": "kaynak",
+   "ozellik": "Qi, ruh ve beden ozlerine doner ve tek bir irade gibi hareket eder. Kenar, tasra ve ic bolgelerde tanri duzeyinde hurmet gorur (bkz. olcek_ve_nadirlik > goreli_itibar > oze_donme_hurmeti).",
+   "olcu": {
+    "yikim": "Tek darbesi bir tepeyi duzler.",
+    "menzil": "Alti li.",
+    "dayaniklilik": "Agir yaralari saatler icinde kapatir.",
+    "hareket": "Havada serbestce suzulur, gunde bin li."
+   }
+  },
+  {
+   "no": 9,
+   "isim": "Aydin",
+   "katman": "kaynak",
+   "ozellik": "Qi berraklasir. Adina ragmen aydinlanma istemez; berraklik Qi'ye aittir, ruha degil.",
+   "olcu": {
+    "yikim": "Bir vadiyi yakar; teknigi gokyuzunu karartir.",
+    "menzil": "Yirmi li, goz alabildigine.",
+    "dayaniklilik": "Kopan uzuv disinda her yarayi bir gecede kapatir; gunlerce nefes almadan kalir.",
+    "hareket": "Ruzgardan hizli ucar."
+   }
+  },
+  {
+   "no": 10,
+   "isim": "Arinma",
+   "katman": "kaynak",
+   "ozellik": "Qi'deki kir yanar ve baskisi mutlaklasir: baski artik yalnizca caydirmaz, hedefe yoneltilen bir saldiri aracina doner (bkz. guc_farki_kurallari > baski > mutlak_baski). Kirin yanmasi temelin kalitesini degistirmez.",
+   "olcu": {
+    "yikim": "Bir sehri bir gecede yok eder.",
+    "menzil": "Altmis li; baskisi bir sehri kaplar.",
+    "dayaniklilik": "Rejenerasyon muazzamdir; olmesi icin kalp ve beyin birlikte yok edilmelidir.",
+    "hareket": "Gok gurultusunden once varir."
+   }
+  },
+  {
+   "no": 11,
+   "isim": "Cevher",
+   "katman": "kaynak",
+   "ozellik": "Arinmis Qi olumlu bedende saf cevhere yogunlasir. Tekniklerin maliyeti duser, beden ve Qi tek bir agirlik kazanir.",
+   "olcu": {
+    "yikim": "Bir sehri tek bir agir teknikle harabeye cevirir; kucuk dag silsilesini sarsar.",
+    "menzil": "Yuz li.",
+    "dayaniklilik": "Kalp ve beyin ayni anda yok edilmedikce olmez; agir hasari dakikalar icinde toparlar.",
+    "hareket": "Sesten katlarca hizli ucar."
+   }
+  },
+  {
+   "no": 12,
+   "isim": "Gok Kapisi",
+   "katman": "kaynak",
+   "ozellik": "Kaynak ve zamanla cikilabilen son basamak; olumlu sinirin kapisi. Buradan sonrasi aydinlanma ister. Dantian ve cekirdek onarimi bu alemde kadim teknik veya ozel yetenekle mumkun olur.",
+   "olcu": {
+    "yikim": "Koca bir ovayi veya buyuk bir baskenti bir gecede siler.",
+    "menzil": "Iki yuz li.",
+    "dayaniklilik": "Kalp ve beyin birlikte yok edilmeli ya da beden kul edilmelidir; siradan doga afetleri ona dokunmaz.",
+    "hareket": "Bir gunde eyaletler asar."
+   }
+  },
+  {
+   "no": 13,
+   "isim": "Goksel Enginlik",
+   "katman": "aydinlanma",
+   "ozellik": "Aydinlanma olmadan girilemeyen ilk alem. Guc artik yikimla degil doga olcegiyle olculur; cift dalda ustalik bu alemden itibaren mumkundur.",
+   "olcu": {
+    "yikim": "Dagi yarar, nehri kurutur.",
+    "menzil": "Yuzlerce li; bir bolgenin mevsimini bozar, firtinayi haftalarca yerinde tutar.",
+    "dayaniklilik": "Deprem, sel ve yangin ona dokunmaz; olmesi icin kalp ve beyin birlikte yok edilmelidir.",
+    "hareket": "Bir gunde bolgeler asar."
+   }
+  },
+  {
+   "no": 14,
+   "isim": "Gok ve Yer",
+   "katman": "aydinlanma",
+   "ozellik": "Dag, nehir ve mevsim iradeye boyun eger; doga gucleri yalnizca bozulmaz, yonlendirilir.",
+   "olcu": {
+    "yikim": "Silsileleri cokerter, ic denizleri yarip yol acar.",
+    "menzil": "Binlerce li; bir kralligin iklimini mevsimlerce degistirir.",
+    "dayaniklilik": "Beden doga Qi'sinden surekli beslenir; kalp ve beyin ayni anda yok edilmeden olmez.",
+    "hareket": "Birkac gunde kita ucundan ucuna varir."
+   }
+  },
+  {
+   "no": 15,
+   "isim": "Alem Muhru",
+   "katman": "aydinlanma",
+   "ozellik": "Dogayi yalnizca bozmak degil, kendi damgasiyla yeniden kurmak. Bulundugu cografyaya kalici iz ve iklim muhru birakir.",
+   "olcu": {
+    "yikim": "Bir bolgenin haritasini yeniden cizer; dag kurar, colu batakliga cevirir.",
+    "menzil": "Bir imparatorluk cografyasi.",
+    "dayaniklilik": "Beden kul edilmedikce veya kalp ile beyin ayni anda yok edilmedikce toparlanir.",
+    "hareket": "Gok ve yer arasinda bir nefeste yuzlerce li asar."
+   }
+  },
+  {
+   "no": 16,
+   "isim": "Kutsal Esik",
+   "katman": "aydinlanma",
+   "ozellik": "Fani varligin son basamagi; varlik turu kirilmasinin esigi. Dantian ve cekirdek hâlâ fiziksel birer odak noktasidir ancak kutsal gucun agirligini tasir.",
+   "olcu": {
+    "yikim": "Koca bir denizi kaynatir, eyaletleri yutacak faylar acar.",
+    "menzil": "Kita olceginde doga yankisi.",
+    "dayaniklilik": "Fani bedenin zirvesi; ancak kalp ve beyin ayni anda yok edilirse ya da beden tamamen kul edilirse olur.",
+    "hareket": "Saatler icinde kita asar."
+   }
+  },
+  {
+   "no": 17,
+   "isim": "Yaratilis",
+   "katman": "kutsal",
+   "kategori": "kutsal alem",
+   "ozellik": "Kutsal Alemlerin ilki; 16'dan 17'ye varlik turu kirilmasi. Kendi Dao'sunu bulan kisi varligini yeniden yaratir; dantian ve cekirdek bir organ olmaktan cikar. Bir vadinin doga yasasini buker: agirlik, isi, zamanin akisi. Olu topraga hayat, canli topraga olum verir. Yaslanma pratikte durur. Kehanet islemez; kendini gosterdigi kadar algilanir. Kopan uzuv bu alemde de kendiliginden geri gelmez (bkz. olum_ve_omur > uzuv_kaybi)."
+  },
+  {
+   "no": 18,
+   "isim": "Bosluk",
+   "katman": "kutsal",
+   "kategori": "kutsal alem",
+   "ozellik": "Uzay-zamani yirtar; bir adimda kita asar, bir kaleyi veya sehri bosluga gomer. Ruh bedenden bagimsiz yasayabilir; mesafe olcu olmaktan cikar."
+  },
+  {
+   "no": 19,
+   "isim": "Yasa",
+   "katman": "kutsal",
+   "kategori": "kutsal alem",
+   "ozellik": "Kendi kuralini dunyaya dayatir; bulundugu ulkede fizik onun sozuyle isler. Kopan uzvun kendiliginden geri gelebildigi ilk alemdir; bunun icin de aylarca suren bir inziva gerekir."
+  },
+  {
+   "no": 20,
+   "isim": "Kutsal Hukumdar",
+   "katman": "kutsal",
+   "kategori": "kutsal alem",
+   "ozellik": "Yasalarin ustunde hukum suren, Kutsal Alemlerin zirvesi. Birden fazla yasayi ayni anda dokur ve baska kutsal varliklarin yasalarini bastirir."
+  },
+  {
+   "no": 21,
+   "isim": "Kader Hakimi",
+   "katman": "varolus",
+   "kategori": "varolus / koken",
+   "ozellik": "Varolus / Koken katmaninin girisi. Kader baglarini gorur, dokur, yonlendirir ve koparir; olcek cografi degil ontolojiktir."
+  },
+  {
+   "no": 22,
+   "isim": "Ebediyet",
+   "katman": "varolus",
+   "kategori": "varolus / koken",
+   "ozellik": "Zaman akisinin disina adim atar. Gecmis ve simdi arasinda yankilar birakir; zaman baglari koparilmadan kesin olarak yok edilemez."
+  },
+  {
+   "no": 23,
+   "isim": "Kadim Koken",
+   "katman": "varolus",
+   "kategori": "varolus / koken",
+   "ozellik": "Varlik-yokluk ilkesine ve evrensel Dao'nun kokune dokunur. Var olan bir seyi hic olmamis gibi silebilir veya yokluktan ilke cikarabilir."
+  },
+  {
+   "no": 24,
+   "isim": "Tanri",
+   "katman": "varolus",
+   "kategori": "varolus / koken",
+   "ozellik": "Mutlak zirve. Dunya/evren genelinde yuzlerce Tanri vardir ancak alt alemlerin ezici cogunlugu bundan habersizdir. Gunluk siyasete inmezler ama kadim tarikatlar, kan hatlari, goksel/lanetli esyalar ve yasaklar uzerinden golgeleri dunyayi sekillendirir; aralarindaki cikar catismalarinda elciler, vekiller veya dogrudan iradeleriyle mudahale edebilirler. Bir Tanri'yi oldurmek icin daha ust seviyede bir varlik gerekir; denkler birbirini olduremedigi icin muhurleme yontemine basvurur."
+  }
+ ],
+ "inceleme_sistemi": {
+  "aciklama": "Bir savasci, bir baskasinin alem ve kademesini okumaya calisabilir. Buna 'bakis' veya 'inceleme' denir. Aktif bir eylemdir, refleks degildir; niyet gerektirir. Sistemdeki en onemli sosyal mekanik budur. Inceleme Qi'yi okur ve Qi ister; algi ondan ayridir ve Qi'den bagimsizdir (bkz. algi).",
+  "asgari_alem": "Inceleme 1. alemden itibaren yapilabilir. Qi'si olmayan 0. alem biri inceleme yapamaz; dis gorunuse bakar ve algisinin verdigi kadarini hisseder (bkz. algi).",
+  "menzil": "Inceleme menzili aleme gore buyur: 1-3. alem ayni oda; 4-6. alem alemler tablosundaki menzil kadar; 7. alem ve ustu alemler tablosundaki menzil veya kendi algi erimi, hangisi genisse (bkz. algi > erim). Ozel yetenekler bu sinirin disina cikabilir.",
+  "hedef_zayifsa": {
+   "sonuc": "Alem ve kademe NET okunur. Hedef buna mudahale edemez.",
+   "hedefin_farkindaligi": "Hedef bakisi FARK EDEMEZ. Tek istisna keskin algidir: bkz. algi > bakis_sezme.",
+   "yakin_seviye_istisnasi": "Hedef bir alem altta ve o alemin 7-9. kademesindeyse hafif bir rahatsizlik hisseder: ensede agirlik, nedensiz donup bakma, tuylerin diken diken olmasi. Kaynagi belirleyemez; sadece birinin uzerinde durdugunu sezer. Ayni alemdeki hedef icin bu istisna degil hedef_ayni_alemdeyse gecerlidir."
+  },
+  "hedef_ayni_alemdeyse": {
+   "sonuc": "Kademe farki 0-3 ise iki taraf da birbirini okur; bakis karsilikli fark edilir.",
+   "kademe_ustunlugu": "Kademesi yuksek olan digerinin bakisini once sezer ve isterse gostermek istedigi kadarini gosterir.",
+   "buyuk_kademe_farki": "Hedef 4 veya daha fazla kademe yukaridaysa alttaki onu okuyamaz; hedef bakisi fark eder. Ornek: 8. alem 1. kademe biri 8. alem 9. kademeyi okuyamaz. Mutlak kural degildir; yetenekli biri bu siniri birkac kademe zorlayabilir."
+  },
+  "hedef_gucluyse": {
+   "temel_kural": "Hedef bakisi KESIN OLARAK fark eder. Istisnasi yoktur: sarhos, yarali veya baska bir isle mesgulken de fark eder. Uykudaysa 1-6. alemde bakis onu uyandirir, yonu ve niyeti ancak uyanikken okur; 7. alem ve ustu uykuda da tam fark eder.",
+   "hedefin_gordugu": "Kimin baktigini, hangi yonden baktigini ve niyetin merakla dusmanlik arasinda nerede durdugunu hisseder.",
+   "okuma_siniri": "Bakan kisi hedef izin vermedikce okuyamaz. 1 alem ustundeki hedefte olaganustu yetenekli biri izinsiz alemi sezebilir, kademeyi okuyamaz. 2+ alem ustundeki hedef, bakanin yetenegi ne olursa olsun yalnizca izin verirse okunur.",
+   "hedefin_secenekleri": {
+    "izin_verir": "Bakan kisi gercek alem ve kademeyi okur. Cogu zaman bu bir gozdagidir.",
+    "geri_cevirir": "Bakis bir duvara toslar; hicbir sey okunmaz. Ama duvarin kendisi bilgidir: 'benden ustun.' Ne kadar ustun oldugu okunmaz.",
+    "yalan_gosterir": "Sahte bir alem ve kademe okutur. Bakan kisi okudugunun yanlis oldugunu anlamaz.",
+    "geri_iter": "Bakisi bakanin uzerine yikar. Bedel alem farkina gore olculur."
+   },
+   "geri_itmenin_bedeli": {
+    "1_alem_fark": "Bas donmesi, burun kanamasi, birkac saat bulanik algi.",
+    "2_alem_fark": "Gecici korluk, kulaklardan kanama, gunlerce suren algi sersemligi.",
+    "3_ve_uzeri_fark": "Ruhsal alginin kalici sonmesi. Agir vakada bilinc kaybi, nadiren olum.",
+    "not": "Geri itme saldiri sayilmaz ve hicbir yerde suc degildir. Kabahat bakanindir."
+   }
+  },
+  "gorgu_kurali": {
+   "aciklama": "Izinsiz inceleme acik bir hakarettir; kilici yariya kadar cekmekle es tutulur.",
+   "kalabalik_onunde": "Tanik onunde birine bakmak ona meydan okumaktir. Geri cevrilen bakis, bakanin yuzunu dusurur.",
+   "kabul_edilen_durumlar": "Tarikat kabullerinde, kapi kontrollerinde, arenada ve resmi olcumde inceleme normaldir. Yolda, handa veya pazarda degildir.",
+   "sonuc": "Bu yuzden deneyimli savascilar once dis gorunuse, silahin asinmasina, yurume bicimine ve elin nasirina bakar. Inceleme son caredir."
+  },
+  "muhur_etkilesimi": {
+   "okuma": "Muhurlu biri incelendiginde muhurun gosterdigi alem ve kademe okunur. Fark etme ise muhre gore degil GERCEK aleme gore isler.",
+   "sezme": "Muhurun kendisini sezmek bakanin alemine baglidir: 17. alem ve ustundeki bir varlik (veya ozel yetenekli biri) muhurun varligini sezebilir ama altindaki gercek degeri okuyamaz.",
+   "guc_kullanimi": "Muhur yalnizca kullanilmayan gucu gizler. Muhur degerinin ustunde kullanilan guc, kullanildigi an o seviyesiyle hissedilir ve okunur."
+  },
+  "algi": {
+   "kural": "Algi Qi'den BAGIMSIZDIR; incelemeden ayri bir yetidir. Kavrayis (keskinlik), sekilsiz guc (erim), tecrube (yorum) ve zihin hali (o anki aciklik) belirler. Qi'si olmayan biri de algilar; alem tek basina keskin algi vermez.",
+   "erim": "Varligin sekilsiz gucuyle orantilidir; kademe algiyi dogrudan artirmaz, yalnizca artan guc erimi buyutur.",
+   "ne_verir": "Cevredeki varliklarin yerini ve sayisini, yaklasan tehlikeyi, kendisine yonelen niyetin merakla dusmanlik arasinda nerede durdugunu ve bir varligin kendisine gore agirligini (hafif, denk, agir, olculemez) hissettirir. Sayi vermez; alem ve kademe okutmaz. Onun icin inceleme gerekir.",
+   "bakis_sezme": "Bakisi fark etme inceleme_sistemi kurallariyla isler ve o kurallar degismez. Ek olarak keskin algili biri, alemi ne olursa olsun ve Qi'si olmasa da, uzerindeki bakisi bir huzursuzluk olarak sezer (hedef_zayifsa > yakin_seviye_istisnasi'ndaki gibi); kaynagi ve niyeti ancak algisinin keskinligi kadar ayirir. Bakisi geri ceviremez, yalan gosteremez, geri itemez; bunlar Qi isidir.",
+   "muhur": "Algilayanin muhru, tukenmis Qi'si veya kirik dantiani algisini koreltmez. Karsi tarafin muhru ise algiya karsi da calisir: algi muhurlu birinde muhurun gosterdigi agirligi hisseder, altini gormez; muhur_etkilesimi > sezme aynen gecerlidir. Salinan oldurme niyeti ve muhur degerinin ustunde kullanilan guc algida da gorunur.",
+   "gizlenme": "Algidan ancak gizlenerek kacilir: nefes bastirma, iz gizleme, mesafe, kalabalik, engel. Gizlenenin ustaligi algilayanin keskinligiyle karsilasir; golge yolu bunun dalidir. 17. alem ve ustu bir varlik kendini gosterdigi kadar algilanir.",
+   "hasar": "Algi Qi ile korelmez ama yaralanir: geri_itmenin_bedeli, bas ve ruh yarasi, bazi zehirler ve lanetler algiyi bulandirir veya sondurur. Sonen algi Qi dolmakla geri gelmez.",
+   "sinir": "Algi dovusun sonucunu belirlemez; guc_farki_kurallari aynen gecerlidir. Gelen darbeyi sezmek ondan kacabilmek degildir. Algi gelecegi, dusunceyi veya gecmisi okumaz; yalnizca erimi icinde o an olani hisseder.",
+   "kunye": "Kavrayis (sig, siradan, derin) NPC kunyesinde ve senaryo kartinda yazilir; yazilmamissa siradandir. Algi ondan ve sekilsiz gucten turetilir. Anlatici sahne geregi kimseye algi vermez ve kimsenin algisini kisaltmaz."
+  }
+ },
+ "korku_olcegi": {
+  "aciklama": "Alem farki yalnizca dovusu degil, KONUSMAYI ve durusu da belirler. Bu bir egilimdir, mutlak kural degil; kunye ile esner.",
+  "olcek": {
+   "ayni_alem": "Esit muamele. Pazarlik, itiraz ve alay mumkundur.",
+   "1_alem_alt": "Temkinli ve olculu. Itiraz eder ama sesini yukseltmez. Pazarlik edebilir.",
+   "2_3_alem_alt": "Gozunu kacirir, izinsiz konusmaz, once selam bekler, yol acar. Fiyat soylemez, teklif bekler.",
+   "4_ve_uzeri_alt": "Cogu zaman konusmayi bile goze alamaz. Diz coker, geri cekilir veya susar. Tehdit edemez, sart kosamaz."
+  },
+  "esneme_sartlari": "Umutsuz, ac, fanatik, olumu goze almis, delirmis veya arkasinda bir guc olan biri bu olcegin disina cikabilir. Cikmasi serbesttir ama SEBEBI kunyesinde yazili olmalidir. Sebepsiz cesaret hatadir.",
+  "onemli_not": "Cesaret sonucu degistirmez. Konusmayi goze alan alt alemdeki kisi yine de guc farkinin sonuclarina tabidir."
+ },
+ "guc_farki_kurallari": {
+  "kademe_farki": {
+   "etki": "Kademe atlamak Qi miktarini ve fiziksel gucu artirir. Algiyi dogrudan artirmaz: algi Qi'den bagimsizdir ve artan guc yalnizca erimini buyutur (bkz. inceleme_sistemi > algi). Ayni kisi icin 9. kademe 1. kademenin yaklasik 4 katidir; gercek fark yetenek ve teknige gore degisir. Kademeler arasi fark ucurum degildir.",
+   "yetenek_faktoru": "Dusuk kademedeki biri ustun temel, teknik, tecrube, arazi, zeka veya kaliteli silahla ayni alemdeki yuksek kademeliyi yenebilir. Bedelsiz olmaz: kirik kemik, tukenen Qi, hasarli meridyen, kalici sakatlik.",
+   "ust_sinir": "5+ kademe fark yetenekle kapatilmasi cok zordur. 7+ kademe fark alem farkina yaklasir."
+  },
+  "temel_farki": {
+   "kural": "Ayni alemde, diger her sey esitken dovusu en cok temel belirler. Teknik, silah, tecrube ve arazi temel farkini tek tek degil ancak birlikte dengeleyebilir.",
+   "kademe_karsiligi": "Siradan temele gore: kotu -2 kademe, saglam +2 kademe, kusursuz +4 kademe. Kusursuz temelli biri ile kotu temelli biri arasindaki fark ayni alem icinde 6 kademe gibi isler; kademe_farki > ust_sinir burada da gecerlidir.",
+   "gecerlilik": "1-16. alem arasinda gecerlidir. Kutsal alemlerde (17+) dantian ve cekirdek bir organ olmaktan ciktigi icin temel kavrami anlamini yitirir."
+  },
+  "alem_farki": {
+   "temel": "Ust alemdeki, alt alemdekine karsi ezicidir. Yetenek bu farki KAPATAMAZ. Tek istisnasi temel_istisnasi'dir.",
+   "1_alem_fark": "Ezici. Alt alemdeki yenemez; ancak arac kullanarak kacabilir, geciktirebilir veya yuzeysel yara acabilir.",
+   "2_alem_ve_uzeri": "Mutlak. Kacmak bile ust alemdekinin izin vermesine veya dikkatinin dagilmasina baglidir. Yara acmak imkansizdir.",
+   "amac_notu": "Bu kural dovusun sonucunu belirler, anlamini degil. Ust alemdeki taraf cogu zaman oldurmek istemez: tanik ister, borc ister, itaat ister, mesaj birakmak ister. Catisma bu eksende kurulur."
+  },
+  "temel_istisnasi": {
+   "kural": "alem_farki kuralinin TEK istisnasidir. 1 alem farkta, alt alemdeki kisi KUSURSUZ temelli ve UST DUZEY yetenekliyse, ust alemdeki KOTU temelli birine kafa tutabilir. Dovus ezici olmaktan cikar, gercek bir dovuse doner.",
+   "sartlar": "Uc sart birlikte aranir: alt tarafin kusursuz temeli, alt tarafin ust duzey yetenegi, ust tarafin kotu temeli. Biri eksikse alem_farki aynen isler. Ust taraf siradan veya daha iyi temelliyse istisna yoktur.",
+   "ust_duzey_yetenek": "Dovusu okumak, teknigi aninda uyarlamak ve Qi'yi sinirinda kullanmak dogustan gelir; ogretilmez ve kaynakla alinmaz. Bir bolgede bir nesilde bir avuc kisidir. Kusursuz temel parayla ve sabirla kurulabilir, yetenek kurulamaz; bu yuzden kusursuz temelli ama siradan yetenekli bir zengin cocugu istisnadan yararlanamaz. Yetenek NPC kunyesinde ve senaryo kartinda yazili olmalidir.",
+   "sonuc": "Kafa tutmak kazanmak demek degildir. Sonucu kademe, teknik ve arac belirler: alt taraf kendi aleminin ust kademelerinde, ust taraf alt kademelerindeyse kazanabilir; tersinde ancak dayanir ve geri cekilir.",
+   "sinir": "Yalnizca 1 alem farkta gecerlidir; 2+ alem fark mutlak kalir. 12'den 13'e (aydinlanma) ve 16'dan 17'ye (varlik turu) esiklerini asmaz: aydinlanma ve varlik turu farki temelle kapanmaz. Istisna fark_kapatma_araclari ile birlesip 2 alem farkini kapatmaz.",
+   "bedel": "Kazansa da bedelsiz olmaz: kirik kemik, tukenen Qi, hasarli meridyen. Ust alemdeki taraf icin bu bir yuz meselesidir; kendisinden asagidaki birinin kafa tutmasi tanik varsa dedikoduya doner."
+  },
+  "baski": {
+   "kural": "Her yetisimci varligiyla alt alemdekilere baski uygular. 10. alemin altinda baski yalnizca caydirir: durusu ve konusmayi etkiler, dovusu degil (bkz. korku_olcegi).",
+   "mutlak_baski": "10. alemden itibaren baski katlarca artar ve hedefe yoneltilebilen bir saldiri aracina doner; kullanimi Qi harcar. 1 alem altindakinin hareketini ve teknigini agirlastirir, birkac kademe kaybettirir. 2 alem altindakini yerinden kipirdatmaz, teknik kurdurmaz. 3+ alem altindakileri ve olumluleri bayiltir veya oldurur; hangisi olacagini baskiyi uygulayan secer.",
+   "istisna": "temel_istisnasi sartlarini tasiyan biri mutlak baskidan yari yariya etkilenir. Ayni alem ve ustundekiler etkilenmez.",
+   "alan": "Alan bir alem ozelligi degildir. Cevresinde alt alemdekilerin teknigini dagitan bir alan yalnizca ozel yetenegi veya kadim teknigi olanlarda bulunur ve kartta veya kunyede yazili olmalidir."
+  },
+  "oldurme_niyeti": {
+   "kural": "Oldurme niyeti Qi'den BAGIMSIZDIR. Kaynagi Qi degil varligin kendisidir: Qi'si olmayan biri de yayar, Qi'yi muhurleyen, kisan veya tuketen hicbir sey onu azaltmaz. baski'dan ayri bir seydir; ikisi birlikte de kullanilabilir.",
+   "olcu": "Agirligi iki seyle orantilidir. Birincisi varligin SEKILSIZ GUCUdur: alemi, kademesi veya Qi miktari degil, bedeninin ve varliginin gercekte ne yapabildigi. Ikincisi KANA SUSAMISLIKtir: ne kadar kan dokmus, oldurmeye ne kadar alismis ve o an oldurmeyi ne kadar istedigi. Ikisi carpan gibi isler; biri zayifsa niyet de zayiftir.",
+   "etki": "Bedene degil iradeye isler: nefes daralir, eller titrer, teknik kurulamaz, zayif olan bayilir. Hic kan dokmemis guclu birinin niyeti agir ama sigdir; cok oldurmus zayif birininki keskin ama kisa erimlidir. Gizlenen guc niyette gorunur."
+  }
+ },
+ "fark_kapatma_araclari": {
+  "formasyon": {
+   "kural": "Cok sayida alt alemdekini tek bir akista birlestirir. 9, 27, 81 ve 243 kisilik esiklerle calisir. En fazla 1 alem farkini kapatir; 2+ alem farkinda dagilir.",
+   "zayiflik": "Merkez noktasi her zaman bir zayifliktir; merkez bozulursa formasyon coker ve geri tepme icindekileri vurur."
+  },
+  "zehir_ve_tuzak": {
+   "kural": "Hazirlik ve pusu ile en fazla 1 alem ustundekine agir zarar veya geciktirme saglayabilir. 17. alem ve ustundeki kutsal varliklara siradan veya olumlu zehirler islemez."
+  },
+  "goksel_ve_lanetli_esyalar": {
+   "kural": "Kullananin aleminden en fazla 1 alem ustunde etki verebilir ama bedeli agirdir: Qi tukenmesi, akil kaybi, lanet veya omur. Esya kendi basina 2+ alem ucurumunu kapatmaz; istisnalar yalnizca kadim/tanrisal mirastir ve kartta yazili olmalidir."
+  }
+ },
+ "yukselme_sistemi": {
+  "kural": "Kademe kaynak ve zaman isidir. 1-12. alemlerde alem atlamak dogru dereceli esik kaynagi ve zamanla olur. 13. alem ve uzeri aydinlanma ile ayni dereceli kaynagi birlikte ister.",
+  "kademe_atlama": "Kaynak (hap, ruh tasi, Qi yogun mekan) ve inziva suresi gerektirir. Gereken sure takvime yazilir; dunya bu surede donmeye devam eder.",
+  "alem_atlama": {
+   "1_12_alem": "9. kademenin zirvesinde, dogru dereceli esik kaynagiyla gecilir. Dusuk dereceli veya kirli kaynakla da gecilebilir ama temel kalitesi bir basamak duser.",
+   "13_24_alem": "Aydinlanma ile ayni dereceli esik kaynagi birlikte sarttir. Ikisinden biri eksikse esik acilmaz."
+  },
+  "kavrayis_merdiveni": {
+   "aciklama": "Kavrayisin turu alem yukseldikce degisir. 1-12 arasinda yardimcidir, 13 ve uzerinde sarttir. Siralama yukselis icin gereken kavrayisi gosterir; bir kavrayis turu aleminden once de edinilebilir ve algiyi alemden bagimsiz belirler (bkz. inceleme_sistemi > algi).",
+   "1_3_alem": "Mekanik kavrayis. Qi'nin nasil dolastigi, nefesin ritmi, bedenin nerede bittigi. Ogrenilebilir; iyi bir usta anlatarak verir. Kaynagin verimini artirir.",
+   "4_6_alem": "Kendini kavrayis. Kendi tekniginin neden isledigi, kendi sinirinin nerede oldugu. Temelin saglam oturmasina yardim eder; kavrayissiz biri iyi kaynakla da gecer ama temeli bir basamak asagida kalir.",
+   "7_12_alem": "Disariyi ve ozu kavrayis. Baskasinin da bir varlik ve niyet oldugunu, Qi'nin saf cevherini ve olumlu siniri icten kavramak. Alginin niyet okuyan en keskin hali bu kavrayistan gelir ve alem sarti yoktur; 7. aleme cikmis ama bunu kavramamis biri bulanik algilar (bkz. inceleme_sistemi > algi).",
+   "13_16_alem": "Doga kavrayisi, ilk aydinlanma katmani. Bir dogal yasanin kendi mantigini icten dinlemek, yonlendirmek ve cografyaya muhurlemek: agirlik, ates, akis, mevsim. Esik icin sarttir.",
+   "17_alem": "Kendi Dao'su. Kisinin kendi varliginin ne icin oldugunu cevaplamasi. Cevap her kisi icin baskadir; bu yuzden ogretilemez ve 16'dan 17'ye sistemdeki en sert varlik turu kirilmasidir.",
+   "18_20_alem": "Kendi cevabini disariya ve yasaya yazabilmek. Boslugu yirtmak, dunyaya kural dayatmak ve yasalarin ustunde hukum surmek.",
+   "21_23_alem": "Varolus ve koken kavrayisi. Kader ipliklerini, zaman akisinin disindaki ebediyeti ve varlik-yokluk ilkesini kavramak.",
+   "24_alem": "Ilahi butunluk. Kendi varolus ilkesinin mutlak zirvesine erismek; ogretilemez, taklit edilemez."
+  },
+  "ezber_tuzagi": "Aydinlanmasi anlatilan ama yasamamis kisi kendini hazir sanir. Bunu ancak esikte, pahali kaynagi yuttuktan sonra anlar.",
+  "ogretici": {
+   "kural": "Cikilacak alemi kendisi gecmis biri yol gosterirse esik daha guvenli ve daha ucuz gecilir. Ayni alemdeki biri yol gosteremez; gecmemis olan tarif edemez.",
+   "ne_yapar": "Kaynagin nasil ve ne zaman kullanilacagini gosterir, yanlis yollari eler, ogrencinin nerede takildigini gorur.",
+   "ne_yapmaz": "Kaynagin yerini tutmaz ve aydinlanmayi veremez.",
+   "alem_etkisi": "1-6: esik kaynagi ihtiyaci belirgin azalir, temel kalitesi artar, kademe suresi ucte bir kisalir. 7-12: basari artar, kaynak ihtiyaci biraz azalir. 13-16: aydinlanmayi getirmez, yalnizca isaret eder. 17+: islevsizdir; her Dao ve varolus kisiseldir.",
+   "kayit_ve_yazi": "Bir tarikatin miras kayitlari ogreticinin dortte biri kadar ise yarar. Olu bir ustanin notu soru soramaz, ogrencinin nerede takildigini goremez.",
+   "bedel": "Ogretmek bedava olmaz. Ogretici zamanini, tekniginin sirrini ve yuksek alemde omrunu verir; karsiliginda sadakat, hizmet, borc veya kan bagi bekler. tarikat_hiyerarsisi ve bilgi_ekonomisi baglayicidir. Yabanci bir ustanin bedavaya yol gostermesi bu dunyada olmaz.",
+   "bulunmasi": "Ust alemde bir ogretici kimsenin karsisina cikmaz. Bulunur, satin alinir, hak edilir veya miras alinir; kendiliginden gelen ogretmen yoktur."
+  },
+  "temel_kalitesi": {
+   "aciklama": "Temel 1. alemde kurulur ve her alem atlayisinda yeniden sinanir. Temel kalitesi alem atlamayi ENGELLEMEZ; kotu temelli biri de en ust alemlere kadar cikabilir. Belirledigi sey alemin icindeki gucdur.",
+   "belirleyenler": "Kullanilan kaynagin derecesi ve temizligi, alemin aceleyle mi sabirla mi atlandigi, kavrayis ve ogretici. Tek bir alemi kotu kaynakla atlamak temeli bir basamak dusurur.",
+   "dereceler": {
+    "kotu": "Ucuz, kirli veya bir derece alt kaynakla, aceleyle atlanmis alemler. Kenar ve tasrada 5+ alem olanlarin buyuk kismi.",
+    "siradan": "Dogru dereceli kaynak ve olagan calisma. Dunyadaki yetisimcilerin cogunlugu.",
+    "saglam": "Temiz ve dogru dereceli kaynak, sabirli calisma ve kavrayis. Buyuk hanelerin ve tarikatlarin secilmis ogrencileri.",
+    "kusursuz": "Her alem atlayisinda tam dereceli temiz kaynak, eksiksiz kavrayis ve cogu zaman bir ogretici. Tek bir eksik alem kusursuzlugu bozar. Bir bolgede bir nesilde bir iki kisi; merkezde biraz daha fazla."
+   },
+   "etki": "guc_farki_kurallari > temel_farki ve temel_istisnasi baglayicidir.",
+   "duzeltme": "Temel sonradan ancak pahali yoldan duzelir: kisinin aleminden bir derece ustun temizleme hapi temeli bir basamak yukseltir ve 2 kademe kaybettirir. Hapla en fazla saglama cikilir; kusursuz temel sonradan kurulamaz.",
+   "gorunum": "Inceleme temeli okumaz. Temel ancak dovusun ortasinda, bir igne hekiminin elinde veya iki alem ustunden bakan birinin incelemesinde anlasilir. Bu yuzden kusursuz ve kotu temelli iki kisi kagit uzerinde aynidir.",
+   "ekonomi": "Zengin haneler cocuklarini once hizla yukseltip sonra temizleme hapiyla duzeltir. Fakir biri kotu temelle cikar ve kotu temelle kalir. Temiz kaynagin fiyati bu yuzden ayni dereceli kirli kaynagin kat kat ustundedir."
+  }
+ },
+ "olum_ve_omur": {
+  "omur_tablosu": {
+   "0_alem": "60-80 yil",
+   "1_2_alem": "100 yil",
+   "3_4_alem": "150 yil",
+   "5_6_alem": "250 yil",
+   "7_8_alem": "400 yil",
+   "9_alem": "600 yil",
+   "10_alem": "1.000 yil",
+   "11_alem": "1.500 yil",
+   "12_alem": "2.000 yil",
+   "13_14_alem": "5.000-10.000 yil",
+   "15_16_alem": "20.000-50.000 yil, sonra fani beden doga ve Qi yukunu tasiyamaz ve coker",
+   "17_20_alem": "Yaslanma pratikte durur; olum yalnizca oldurulmekle gelir.",
+   "21_24_alem": "Yaslanma yoktur; zaman akisi onlari etkilemez."
+  },
+  "olum_kurallari": {
+   "0_9_alem": "Beden olumu kesin olumdur. 5+ agir yaralari gunlerde, 8+ saatler icinde iyilestirir. Kopan uzuv icin bkz. uzuv_kaybi.",
+   "10_16_alem": "Rejenerasyon muazzamdir. Oldurmek icin kalp ve beyin ayni anda yok edilmeli ya da beden kul edilmelidir. 13-16. alemlerde doga Qi'siyle toparlanma hizi cok yuksektir.",
+   "17_alem": "Beden organ yigini olmaktan cikar ama ruh hâlâ varliga baglidir. Varlik ozunun tamamen dagitilmasi kesin olumdur.",
+   "18_20_alem": {
+    "kural": "Ruh bedenden bagimsiz yasar. Beden yok edilse ruh kacar.",
+    "bedensiz_ruh": "Zayiflar ve gucunun cogunu kaybeder; siginacak beden, ruh gemisi veya kutsal mekan bulmali. Bulamazsa soner: 18. Alem on yillar, 19. Alem yuzyillar, 20. Alem bin yillar dayanir.",
+    "kesin_olum": [
+     "Es veya ust alemden bir ruh saldirisi",
+     "Ruh sinifi bir goksel/lanetli esya",
+     "Kader baginin koparilmasi: isim, mezar, kan hatti veya Dao izinin silinmesi",
+     "Ruhun kacacak yer bulamadan sonmesi"
+    ]
+   },
+   "21_23_alem": {
+    "kural": "Kendi denklerince oldurulebilirler ancak yalnizca beden ve ruhu yok etmek yetmez; bulunduklari ontolojik katmandaki kok baglari da koparilmalidir.",
+    "sartlar": {
+     "21_alem": "Kader agindaki tum baglarinin koparilmasi veya ust alemden mutlak darbe.",
+     "22_alem": "Zaman akisindaki capalarinin ve yankilarinin silinmesi; aksi halde zaman disindan yeniden toparlanir.",
+     "23_alem": "Varlik-yokluk ilkesindeki kok damgasinin silinmesi."
+    },
+    "muhurleme_notu": "Bu sartlar saglanamiyorsa denkleri onlari da oldurmek yerine muhurleme yoluna gider."
+   },
+   "24_alem": {
+    "kural": "Bir Tanri'yi oldurmek icin ondan DAHA UST SEVIYEDE bir varlik gerekir. Denk bir Tanri baska bir Tanri'yi olduremez.",
+    "muhurleme": "Tanrilar arasindaki catismalarda rakibi etkisiz birakmanin yolu muhurlemedir. Dunyada ve evrende baska Tanrilarca muhurlenmis Tanrilar vardir."
+   }
+  },
+  "uzuv_kaybi": {
+   "kural": "Kopan uzuv 19. alemin altinda kendiliginden geri gelmez. Kendiliginden geri gelebildigi ilk alem 19. alemdir (Yasa); orada da aylarca suren bir inziva gerekir.",
+   "hekim": "Kopan uzuv saklanmis ve curumemisse hastadan yuksek alemdeki bir hekim onu yeniden takabilir; hekim 12. alem veya ustundeyse bunu aninda yapar (bkz. dallar > dovus_sanatlari > igne_yolu).",
+   "kendi_iyilesme": "Kirik kemik, kas yorgunlugu, siyrik ve benzeri yaralari kisi kendi alemine gore kendisi iyilestirir; hiz alemler tablosundaki olcu alanindadir.",
+   "ozel_durumlar": "Iki istisna vardir; ikisi de genel kural degil ozel durumdur ve kartta veya kunyede yazili olmalidir. Ozel bir teknikle acilan yara kendiliginden iyilesmez, hekim gerektirir. Ozel bir iyilesme teknigine sahip olan kisi ise bu sinirlara tabi degildir."
+  }
+ },
+ "olcek_ve_nadirlik": {
+  "aciklama": "Guc esit dagilmaz. Qi yogunlugu, ruh damarlari, eski hazine yerleri ve yuksek dereceli bitkiler dunyanin merkezinde toplanir, kenara dogru seyrelir. Bir yerin guc tavanini insanlarin yetenegi degil, topraginin kaynagi belirler.",
+  "kural": "NPC alemi bu tablodaki bolge tavanina gore secilir. Alem olcusu mutlaktir; toplumsal agirligi bolgeye goredir.",
+  "bolgeler": {
+   "kenar": {
+    "tanim": "Ucra krallik, derebeylik, dag ve bozkir halklari. Qi seyrek, ruh damari yok veya tukenmis. Yuksek dereceli malzeme yetismez.",
+    "tavan": "Devletin ve hanelerin en guclusu 3-4. alem. Buyuk bir klanin atasi 2-3. alem.",
+    "tavan_ustu": "5. alem ve uzeri yerli degildir. 5. alem biri efsanedir: koruyucu tarikatin buyugu, gecen bir yabanci, surgun veya kacak. Adi nesillerce anilir. 8. alem kenarda hic gorulmemistir; gelirse gokten inen bir sey gibi anlatilir.",
+    "kaynak": "3. alem derecesi ustundeki esik hapi disaridan gelir ve servet ister. Nur hapi neredeyse hic gorulmez."
+   },
+   "tasra": {
+    "tanim": "Orta buyuklukte kralliklar ve bolgesel beylikler. Birkac zayif ruh damari, sinirli bitki bahceleri.",
+    "tavan": "Devletin en guclusu 5-6. alem. Buyuk klan atasi 4-5. alem.",
+    "tavan_ustu": "7. alem bolgede birkac kisidir; adlari ve bagli olduklari yer bilinir, bir yabancinin gelisi saraya bildirilir. Bildirim bir kez ve oyuncunun gormedigi yerde olur; sahneye katip veya kayit olarak girmez, sonucu ancak sonradan gorulur. 8. alem tanri gibi karsilanir.",
+    "kaynak": "5. alem dereceli kaynak bulunur ama pahali ve kotalidir. Ruh birlestiren oz disaridan gelir."
+   },
+   "ic": {
+    "tanim": "Buyuk kralliklar, kucuk ve orta imparatorluklar. Guclu ruh damarlari, simyaci loncalari, eski tarikat mulkleri.",
+    "tavan": "Devletin en guclusu 6-7. alem. Buyuk klan atasi 5-6. alem.",
+    "tavan_ustu": "8. alem (Oze Donme) ve uzeri yerli degildir ve tanri duzeyinde hurmet gorur. Varsa cogu zaman koruyucu tarikatin lideridir.",
+    "kaynak": "6-7. alem dereceli kaynak hanelerin elindedir ve hane savaslarinin sebebidir. 8. alem dereceli kaynak disaridan gelir ve saraylarin hazinesinde durur."
+   },
+   "merkez": {
+    "tanim": "Kitanin kalbindeki buyuk imparatorluklar. Ruh damarlarinin kalbi, bin yillik bitki vadileri, eski goksel mekanlar.",
+    "tavan": "Devletin en guclusu ve maresaller 11-12. alem. Buyuk klan atasi 9-10. alem.",
+    "alt_katman": "Kucuk bir klanin atasi 7-8. alem, sira uyeleri 4-5. alemdir. Kenarda efsane olan guc burada kapi bekler, emir tasir, klan ici kotada sira bekler. Icte tanri sayilan bir 8. alem burada bir klan atasidir.",
+    "tavan_ustu": "13-14. alem merkez imparatorluklarin koruyucu tarikatlarinda, buyuk mezhep koklerinde veya inzivadadir. 15+ alem cogu zaman inziva bolgelerinde, yasak diyarlarda veya kendi alemlerindedir.",
+    "kaynak": "9-12. alem dereceli kaynak burada vardir ve burada bile savasla dagitilir. 13+ dereceli hazineler yalnizca kadim harabelerde, yasak diyarlarda veya buyuk tarikat hazinelerinde bulunur."
+   }
+  },
+  "dunya_geneli": {
+   "0_alem": "Milyarlar; her bolgede ezici cogunluk: koylu, esnaf, asker, haydut.",
+   "1_12_alem": "Yuz milyonlardan (1-4. alem) merkezdeki on binlere (10-12. alem) dogru daralan ana piramit.",
+   "13_16_alem": "Aydinlanma katmani. Dunya genelinde on binlerle (13-14) binlerle (15-16) olculur; merkez koruyucu tarikatlari, buyuk mezhepler ve inziva bolgelerindedir. Kenar, tasra ve ic halki icin efsanedir.",
+   "17_20_alem": "Kutsal Alemler. Dunya genelinde birkac bin (17-18) ile yuksek yuzler / bin civari (19-20) arasinda. Cogu kendi alem/inziva alanlarinda, kadim mezhep koklerinde veya yasak bolgelerdedir.",
+   "21_23_alem": "Varolus / Koken katmani. Birkac yuz ile binin alti arasinda; kader, zaman ve koken katmanlarinda yasar, dogrudan gorunmeleri nadirdir.",
+   "24_alem": "Tanrilar. Dunya/evren genelinde yuzlerce Tanri vardir; bir kismi baska Tanrilar tarafindan muhurlenmis haldedir. Alt alemlerin ezici cogunlugu onlarin varligindan tamamen habersizdir ya da tek tuk efsaneyi farkli isimlerle bilir. Dogrudan gunluk siyasete inmezler ama kadim tarikatlar, kan hatlari, goksel/lanetli esyalar ve yasaklar uzerinden dunyayi sekillendirir; cikar catismalarinda elciler, vekiller veya iradeleriyle mudahale edebilirler."
+  },
+  "goreli_itibar": {
+   "kural": "Ayni alem bolgeye gore bambaska toplumsal agirlik tasir. Kenarda 5. alem biri kral onunde otururken merkezde ayni kisi bir kahyanin kapisinda bekler.",
+   "goc": "Kenardan merkeze giden biri kendi yerinde tasidigi saygiyi kaybeder ve cogu zaman bunu gec anlar. Merkezden kenara gelen biri ustun bir varlik gibi karsilanir; bu yuzden kenar, merkezin surgunlerinin, kacaklarinin ve miras alamayan ikinci ogullarinin siginagidir.",
+   "korku_olcegi_iliskisi": "korku_olcegi alem farkina baglidir ve her yerde aynen gecerlidir. Goreli itibar yalnizca beklentiyi ve kurumlarin tavrini degistirir.",
+   "oze_donme_hurmeti": {
+    "kural": "8. alem (Oze Donme) kenar, tasra ve ic bolgelerde tavanin ustundedir ve tanri duzeyinde hurmet gorur. Merkezde bir kucuk klan atasi veya imparatorluk subayidir; saygi gorur ama tapinilmaz.",
+    "gorunumu": "Yasarken adina tapinak dikilir, adi yemin olarak kullanilir. Krallar karsisinda diz coker; sozu fermandan ustundur ve bir istegini reddeden hanedan komsularinin hedefi olur. Gectigi yolda koyler kurban keser, konakladigi yer hac yerine doner.",
+    "yapisi": "Hurmet ahlaktan degil gucten dogar ve hesapla surer. Tapinanlar ondan koruma, bereket veya dusmanlarina ofke bekler. Beklenen gelmezse tapinak ayni hizla bosalir. Tanri sanilan biri de dilege, borca, kendi adina konusan rahiplere ve onu kullanmak isteyen saraylara batar.",
+    "sayisi": "Kucuk veya orta bir devletin topraklarinda cogu zaman bir tane bile yoktur. Varsa ya koruyucu tarikatin lideridir ya inzivadaki bir yabanci. Ayni bolgede iki tane olmasi bir felaketin habercisi sayilir."
+   }
+  },
+  "ton_notu": "Kenarda bir 5. alem savasci sokakta yurudugunde sehir kapisi kapanir ve kral haber yollar. Icte bir 8. alem gectigi yolda tapinak birakir. Merkezde ayni 8. alem bir klan toplantisinda sira bekler; 12. alem bir maresal imparatorluk sinirini tutar."
+ },
+ "guc_kullanim_yollari": {
+  "dovus_sanatlari": {
+   "odak": "Vucut gelisimi, yakin dovus, silah ve Qi'yi fiziksel guce donusturme.",
+   "avantaj": "Yuksek dayaniklilik, patlayici hiz, anlik yikici hasar.",
+   "zayiflik": "Menzil yoksunlugu, coklu hedefte yetersizlik, alan kontrolu eksikligi."
+  },
+  "buyu": {
+   "odak": "Zihinsel gelisim, element kontrolu, ruhsal yetenekler ve Qi'yi formule donusturme.",
+   "avantaj": "Menzil, alan kontrolu, coklu hedef, esneklik.",
+   "zayiflik": "Dokum suresi, savasciya gore kirilgan beden, yakin mesafede dezavantaj, zihinsel tukenme."
+  },
+  "qi_yapisi": {
+   "ortak": "Iki kok da ayni Qi'yi kullanir. Fark kaynakta degil, Qi'nin nerede DURDUGUNDA ve nasil ciktigindadir. Merdiven tektir; asagidaki yapi farki alem veya kademe degistirmez.",
+   "alem_adlari_notu": "alemler tablosundaki isimler ve aciklamalar savasci geleneginden gelir. Buyucu ayni basamaklardan gecer ama farkli yasar: 1. alemde temeli gogus bosluguna kurar, 3. alemde kemigi savasci kadar sertlesmez, cekirdegi disariya bicim vermeyi ogrenir. Karsiliklar asagidadir. Anlatida savasciya ait tarif buyucuye yazilmaz (buyucunun meridyeni acilmaz, savascinin cekirdegi olusmaz, buyucunun bedeni savasci kadar sertlesmez).",
+   "dovus_sanatlari": {
+    "depo": "Dantian. Alt dantian karin altindadir ve ana depodur. Orta dantian 7. alemde, ust dantian 17. alemde acilir; cogu savasci omru boyunca yalnizca alt dantiani kullanir.",
+    "dagitim": "Qi dantiandan meridyenlere yayilir ve bedenin tamamina dagilir. Guc kullanilirken bedenin her yerindedir; bu yuzden savascinin derisi, kemigi ve refleksi de ayni anda guclenir.",
+    "cikis": "Genis ve surekli akis. Yarim guc kullanmak mumkundur; savasci gucunu olcerek harcayabilir ve dovusu uzatabilir.",
+    "toparlanma": "Yemek, uyku, nefes calismasi ve hareket. Yururken bile bir miktar toplanir. Tam dolum gunler surer ama sifira dusmez.",
+    "zayif_nokta": "Meridyenler darbogazdir; tikanan veya kesilen meridyen gucun bir kismini keser (igne_yolu bunu bilerek yapar). Alt dantian kirilirsa savasci sifirlanir: Qi tutamaz, siradan tedaviyle yillar icinde ancak bir kismi geri gelir ve eski alemine bir daha cikamaz. Kirik dantiani yalnizca 12. alem ve ustunde, kadim teknik veya ozel yetenek sahibi bir hekim onarabilir; hastanin alemi yukseldikce onarim zorlasir.",
+    "gorunum": "Qi bedene yayilmis haldedir; disaridan tek bir kaynak noktasi gorunmez. Incelendiginde genis, sicak ve sinirsiz bir alan olarak okunur."
+   },
+   "buyu": {
+    "depo": "Cekirdek. Qi bedende dolasmaz; gogus boslugunda yogunlastirilarak katilastirilmis tek bir noktada saklanir.",
+    "olusum": "1. alemde gogus bosluguna kurulan temel, temasla ve birkac adim mesafede basit formuller calistirir: kivilcim, itme, isitma. Cekirdek 2. alemde dokulur: savascinin Qi'si bedene akarken buyucununki temelin uzerinde toplanip katilasir; formuller on adima kadar uzanir. 3. alemde cekirdek disariya bicim vermeyi ogrenir (gercek menzil burada baslar). 7. alemde ikinci kat kazanir ve ayni anda iki formul tutabilir. 17. alemde bir yer olmaktan cikar. Alt alemlerde yakin dovuste ayni alemdeki savasci ondedir; menzili koruyabilen buyucu ona denk durur.",
+    "dagitim": "Qi bedende dolasmaz; cekirdekte durur ve bedeni ince bir Qi ortusuyle sarar. Beden yukselmekle sertlesir ama savascidan geri kalir: varsayilan olarak buyucu, ayni alemdeki savascinin 1-4. alemde yaklasik 1, 5. alem ve ustunde yaklasik 2 alem altinda dayanir; fark kisiye gore degisir. Olumlu silahina karsi korunma beden seviyesine gore isler. Buna karsilik menzilde ve saf yikim gucunde buyucu savasciyi gecer; bu da kisiye baglidir, mutlak kural degildir.",
+    "cikis": "Dar ve patlayici akis. Cekirdek istenen anda acilir, buyuk guc kisa surede bosalir. Ama akis kesiklidir: her cikistan sonra cekirdegin toparlanmasi icin bir bosluk vardir ve o boslukta buyucu savunmasizdir. 'Dokum suresi' denen sey budur.",
+    "toparlanma": "Yemek ve uyku cok az ise yarar. Cekirdek yalnizca durgunlukta ve odakta dolar: meditasyon, sessizlik, Qi yogun bir yer. Buyucu yolda, kavgada veya kalabalikta toparlanamaz.",
+    "zayif_nokta": "Cekirdek tek noktadir ve yeri bellidir. 17. alemin altinda gogse inen agir bir darbe cekirdegi catlatabilir; bunun icin vuranin en fazla 1 alem altta olmasi gerekir. Catlak cekirdegi yalnizca 12. alem ve ustunde, kadim teknik veya ozel yetenek sahibi bir hekim onarabilir (bkz. dallar > dovus_sanatlari > igne_yolu). Onarilamazsa yenisi dokulebilir ama aceleyle ve dusuk kaynakla dokulen cekirdegin temeli kotu olur.",
+    "gorunum": "Incelendiginde tek bir yogun nokta olarak okunur. Ne oldugu kolay anlasilir, ne kadar derin oldugu zor. Bu yuzden buyucunun alemini yanlis tahmin etmek yaygindir."
+   },
+   "cikan_sonuclar": {
+    "mesafe_kurali_neden": "yol_karsilastirmasi > mesafe_kurali'nin sebebi budur: buyucunun tek bir kirilma noktasi vardir ve o nokta bedenin icindedir. Mesafe kapanirsa korunacak sey tek bir yerdedir.",
+    "dayaniklilik_neden": "Savasci yarim guc kullanip uzatabilir; buyucu her cikista cekirdegini bosaltir. Uzayan dovusu belirleyen sey budur.",
+    "inceleme_neden": "Buyucunun incelemede bir kademe derin okumasi cekirdekten gelir: yogunlasmis Qi disariya daha keskin uzanir. Ayni sebeple geri ittiginde bedeli daha agir oder.",
+    "hap_farki": "Hap savascida dantiana, buyucude cekirdege islenir. Sure ve ozumseme orani iki kokte de ayni kurallara baglidir (bkz. dallar > buyu > simya > ozumseme); fark yalnizca hapin nereye islendigidir.",
+    "muhur_farki": "Savasci muhurlendiginde meridyen gecitleri kisilir; sizinti ofke, agir yara ve refleksle gelir ve bedenin her yerine dagilir. Buyucu muhurlendiginde cekirdegin uzeri ortulur; sizinti odak ve duygu aninda tek bir noktadan gelir. Buyucunun sizintisi daha kucuktur ama yerini isaret eder.",
+    "cagirici_notu": "Baglanan varlik cekirdege baglanir. Cekirdek muhurlenir, catlar veya bosalirsa bag gevser.",
+    "kirik_yol_notu": "Kirik yol meridyenleri yok ettigi icin bedeni tek kanal yapar; cekirdek dokulemez. Buyu yolunun kapanmasinin sebebi budur.",
+    "17_esigi": "17. alemde (Yaratilis) hem dantian hem cekirdek bir organ olmaktan cikar. Ne kirilacak bir depo ne catlatilacak bir nokta kalir; 16'dan 17'ye esiginin 'varlik turu farki' demesinin karsiligi budur."
+   }
+  },
+  "yol_karsilastirmasi": {
+   "mesafe_kurali": "Mesafeyi kim kontrol ediyorsa avantaj ondadir. Buyucu menzili korursa dovus sanatcisi eriyerek olur; dovus sanatcisi mesafeyi kaparsa buyucu tek darbede biter.",
+   "ayni_alemde": "Acik arazide buyucu, dar alanda ve pusuda dovus sanatcisi ustundur.",
+   "dayaniklilik": "Uzayan dovuste dovus sanatcisinin bedeni, buyucunun zihinsel tukenisinden uzun dayanir.",
+   "inceleme_notu": "Buyucular incelemede daha yeteneklidir: ayni alemdeki bir buyucu, bir dovus sanatcisindan bir kademe daha derin okur ve geri ittiginde daha agir bedel odetir."
+  },
+  "kok_ve_dal": {
+   "aciklama": "Iki kok vardir: dovus sanatlari ve buyu. Dallar bu koklerin altinda uzmanlik alanlaridir.",
+   "dal_ayri_merdiven_degildir": "Alem ve kademe tek olcudur. Dal, o gucun NEYE donustugunu belirler; ayri bir guc merdiveni yaratmaz.",
+   "ustunluk_yoktur": "Dal ustunluk veya asagilik ifade etmez. 6. alem bir simyaci ile 6. alem bir kilicci ayni guctedir; farklari gucu neye harcadiklaridir.",
+   "dalsizlik": "Dal secmemek mumkundur ve dezavantaj degildir. Dalsiz biri kokun ana verimini alir; savasta dal sahibinden bir tik verimlidir, hazirlik ve secenek bakimindan zayiftir.",
+   "tek_dal_kurali": "Bir kisi en fazla bir dalda ustadir. Ikinci dal yuzeysel kalir. Iki dalda birden ustalik yalnizca 13+ alemde (Aydinlanma katmani) ve on yillar sonra mumkundur.",
+   "dovuse_etkisi": "Dal dovus sonucunu degistirmez. guc_farki_kurallari %100 baglayici kalir; dal yalnizca hazirlik, arac ve secenek saglar.",
+   "kirik_yol_notu": "Kirik yol buyu kokunu tamamen kapatir; kirik yolcu yalnizca dovus sanatlari dallarindan birini tutabilir.",
+   "tilsim_notu": "Ayri bir tilsim dali yoktur. Tek kullanimlik muhur, bariyer veya saklanmis saldiri gibi isler ustalik isteyen tekniklerle yapilir; kullananin kendi alemiyle isler ve baskasina devredilemez.",
+   "dal_siniflari": "savas (dogrudan catismada kullanilir), uretim (once hazirlanir, sonra kullanilir), destek (baskasi uzerinde calisir)."
+  },
+  "uretim_kurali": {
+   "kapsam": "Simya ve dovme dallari icin baglayicidir; formasyon icin kurulum suresiyle birlikte gecerlidir, igne yolu icin kismen.",
+   "derece": "Urunun derecesi alem olcegiyle ifade edilir. '5. alem hapi', 5. alemdeki birine yarayan hap demektir.",
+   "iki_carpan": "Urun derecesini iki sey birlikte belirler: ALEM (ham guc ve saflik tavani) ve TEKNIK (ogrenim, tecrube, tarif kalitesi). Ikisinden DUSUK olan tavani belirler.",
+   "teknik_ayridir": "Teknik kavrayisla gelmez, yillarla ve ustayla gelir. Alemi yuksek ama teknigi zayif biri kendi aleminin cok altinda urun cikarir. 9. alem bir savascinin firina gecmesi onu simyaci yapmaz.",
+   "tavan": "Kimse kendi aleminin USTUNDE derecede urun cikaramaz. Istisna yoktur.",
+   "basari_orani": "Kendi aleminden 2 ve daha alt derece: neredeyse kesin. 1 alt derece: yuksek. Kendi alemine esit derece: dusuk, yaridan azdir. Ustu: imkansiz.",
+   "malzeme_tavani": "Urun malzemenin derecesini asamaz. En iyi simyaci curuk otla dusuk hap cikarir. Bu yuzden malzeme, teknikten daha sik darbogazdir. Malzeme bolgeye baglidir: kenarda yuksek dereceli ot yetismez, en iyi simyaci bile orada yuksek derece urun cikaramaz.",
+   "sure": {
+    "hap": "Haplarda asil bedel sure degil Qi'dir; sureler, Qi bedeli ve toplu uretim icin bkz. dallar > buyu > simya > uretim.",
+    "dovme_ve_formasyon": "Sure ureticinin alemi ile urunun derecesi arasindaki farka baglidir: esit derece gunler ile haftalar arasi; 1 alem alt 1-2 gun; 2-3 alem alt birkac saat; 4+ alem alt bir saatten kisa. Qi bedeli de fark buyudukce azalir."
+   },
+   "bedel": "Basarisizlikta malzeme yok olur. Uretim firin, ocak veya hazir malzeme ister ve dovusun icinde yapilmaz; uzun suren isler takvime yazilir.",
+   "nadirlik": "Uretim dallari savas dallarindan cok daha nadirdir; ogrenimi on yillar alir. olcek_ve_nadirlik tablosundaki sayilarin icinde uretici orani cok kucuktur.",
+   "toplumsal_deger": "Bu yuzden uretici, kendisinden yuksek alemdekilerden bile saygi ve koruma gorur. Boyle biriyle konusurken korku_olcegi bir kademe yumusar; kimse kendisine hap yapabilecek tek adami kirmak istemez."
+  },
+  "dallar": {
+   "dovus_sanatlari": {
+    "silah_yolu": {
+     "sinif": "savas",
+     "odak": "Kilic, mizrak, saber, yay. En yaygin dal; tarikatlarin cogu bunun uzerine kuruludur.",
+     "not": "Silahin kendisi bir derece tasir; goksel_ve_lanetli_esyalar kurallari burada isler."
+    },
+    "beden_yolu": {
+     "sinif": "savas",
+     "odak": "Ciplak el, beden pekistirme, kemik ve deri sertlestirme.",
+     "not": "Dayaniklilikta bir kademe ustun, menzilde bir kademe zayiftir. Zehire direnci daha yuksektir."
+    },
+    "golge_yolu": {
+     "sinif": "savas",
+     "odak": "Nefes bastirma, iz gizleme, suikast, gizli silah.",
+     "not": "Incelendiginde gercek aleminden 1 kademe dusuk okunur. Bu bir muhur degildir; dikkatli bir inceleyici ayni alemde veya ustundeyse farki gorur."
+    },
+    "dovme_yolu": {
+     "sinif": "uretim",
+     "odak": "Silah ve zirh dovme, kirik esya onarma, esyaya Qi isleme.",
+     "not": "uretim_kurali gecerlidir. Lanetli bir esyayi onarmak lanetin bir kismini demirciye tasir."
+    },
+    "igne_yolu": {
+     "sinif": "destek",
+     "odak": "Beden hekimligi: yara, kemik, organ, kan, zehir ve sinir. Ana uzmanlik bedendir; bu yuzden iki kokte de isler. Ayni bilgiyle beden bozulur ve kesilir.",
+     "not": "Kendi alemindeki ve altindaki hastayi tedavi eder; 1 alem ustundekinin bedenini yalnizca okur, mudahale edemez. Hekim ayni zamanda en tehlikeli suikastcidir; herkes bunu bilir ve hekime bu yuzden temkinli davranilir.",
+     "meridyen_ve_cekirdek": "Meridyen ve cekirdege mudahale alemle acilir. 1-4. alem: yalnizca beden. 5-11. alem: meridyen ve cekirdegi okur; tikaniklik acar, tikar ve keser, yalnizca kendi aleminin altindakilerde. Onarim (kirik dantian, kesik meridyen, catlak cekirdek) 12. alemde baslar ama kadim teknik veya ozel yetenek sarttir; her 12. alem hekim yapamaz. Hastanin alemi yukseldikce onarim zorlasir.",
+     "uzuv": "Saklanmis ve curumemis kopan uzvu hastadan yuksek alemdeki hekim yeniden takar; 12. alem ve ustu bunu aninda yapar. bkz. olum_ve_omur > uzuv_kaybi."
+    }
+   },
+   "buyu": {
+    "simya": {
+     "sinif": "uretim",
+     "odak": "Ot, mineral ve canli ozunu Qi atesiyle rafine ederek hap ve iksir cikarma.",
+     "not": "uretim_kurali gecerlidir. Hap kademe atlatir; 1-12 arasinda dogru dereceli esik hapi alem esigini de acar. 13+ esikte hap tek basina yetmez, aydinlanma ister. Fazlasi vucutta zehre doner; dusuk dereceli veya kirli hap temeli zayiflatir.",
+     "uretim": {
+      "sure": "Bir hap 1 saniye ile 2 saat arasinda yapilir. Simyacinin alemi ile hapin derecesi arasindaki farka gore: esit derece 1-2 saat; 1 alem alt 10-30 dakika; 2-3 alem alt birkac dakika; 4+ alem alt saniyeler. Yetenek, teknik ve alev sureyi bir basamak hizlandirir veya yavaslatir.",
+      "qi_bedeli": "Asil bedel sure degil Qi'dir ve hizla tukenir. Esit dereceli tek hap simyacinin Qi'sinin yarisini yakar; 1 alem alt dortte birini; 2-3 alem alt azini; 4+ alem altinda harcama hissedilmez.",
+      "toplu_uretim": "Ayni anda birden cok hap yapilabilir. Sure tek hapin 1,5-2 kati olur ama Qi bedeli katlanir (2 hap yaklasik 3 kat, 5 hap 10 kat, 10 hap 30 kat) ve saflik duser (10 civari bir basamak, onlarca hapta iki basamak). Tek tek yapmak Qi ve saflikta verimlidir, zamanda pahalidir. Bu yuzden toplu uretim pratikte yalnizca alt dereceli haplarda yapilir.",
+      "saflik": "Hap kirli, siradan veya temiz cikar. Kirli hap temeli zayiflatir (bkz. yukselme_sistemi > temel_kalitesi).",
+      "alev": "Simyacinin kendi Qi atesi temel alevdir. Yer atesi, canavar atesi gibi dis alevler hizi ve safligi artirir; her biri ayri bir kaynaktir, alinir veya ele gecirilir."
+     },
+     "ozumseme": {
+      "sure": "Hap turune gore degisir. Ani yara hapi: saniyeler ile dakikalar; kanamayi keser, yuzeysel ve orta yarayi kapatir, derin hasari onarmaz. Derin onarim hapi: gunlere yayilir ama kemik, organ ve Qi hasarini onarir. Qi toparlama hapi: dakikalar. Yetisim (kademe) hapi: saatler. Esik hapi: esik boyunca.",
+      "oran": "Hapin etkisinin ne kadarinin ozumsendigi alem, yetenek, teknik ve hapin derecesine gore degisir; ortalama %30-50. Ozumsenmeyen kisim bosa gider.",
+      "usta_yardimi": "En az 1 alem ustteki bir usta ozumsemeye yardim ederse oran belirgin artar (ornek: %40'tan %60'a). Ayni alemdeki biri yardim edemez. ogretici > bedel gecerlidir.",
+      "koklar": "Iki kokte de ayni kurallar gecerlidir; savascida dantiana, buyucude cekirdege islenir."
+     }
+    },
+    "formasyon_yolu": {
+     "sinif": "uretim",
+     "odak": "Arazi, tas dizimi ve Qi akisiyla alan kurma: koruma, hapsetme, gizleme, toplu guc.",
+     "not": "fark_kapatma_araclari > formasyon baglayicidir. Formasyoncu kuran kisidir, isleten degil; kurulma suresi uretim_kurali > sure > dovme_ve_formasyon'a baglidir ve merkez noktasi her zaman bir zayifliktir. Savas dizilisi (insan formasyonu) istisnadir: sablonu formasyoncu yazar ama savas aninda askerler kurar; bkz. toplumsal_katman > ordu > dizilis."
+    },
+    "cagiricilik": {
+     "sinif": "savas",
+     "odak": "Ruh, canavar veya olmus bir varligi baglayip kullanma.",
+     "not": "Baglanan varlik cagiricinin aleminden yuksek olamaz. Esit alemdeki bir baglanti surekli irade harcar ve cagirici yaralandiginda veya uyudugunda gevser. Baglanan sey bir arac degil, kendi istegi olan bir NPC'dir ve kunyesi yazilir."
+    },
+    "kehanet": {
+     "sinif": "destek",
+     "odak": "Kader okuma, iz surme, kayip bir seyin yonunu bulma.",
+     "not": "Soru sorulup cevap alinmaz. Cikan sey her zaman eksik, mecazi veya iki anlamlidir ve bedeli omur, kan veya kaderin bir parcasidir. bilgi_ekonomisi > kaynaklar baglayicidir. Kehanet, anlaticinin bilgi vermek icin kullandigi kestirme yol OLAMAZ. 17+ alemdekilerin (Kutsal Alemler ve ustu) uzerinde hicbir sekilde islemez. Muhurlu birini muhurun gosterdigi degerle gorur; kehanet ustasi muhurun yalnizca varligini sezebilir, icerigini goremez."
+    }
+   }
+  }
+ },
+ "toplumsal_katman": {
+  "aciklama": "Oyunun cogu bu katmanda gecer. Guc kurallari kadar baglayicidir.",
+  "para": {
+   "birimler": "Bakir cuha (gunluk ekmek), gumus tael (100 bakir), altin tael (100 gumus).",
+   "gunluk_hayat": "Bir gunluk yemek 3-5 bakir. Han odasi gecelik 15-30 bakir. Sira kilic 2-3 gumus. At 20-40 gumus.",
+   "guc_fiyatlari": "Tasra fiyatlari: alt seviye Qi hapi 1-3 gumus. 3. alem esik hapi 5-10 altin tael. 5. alem nur hapi 50-200 altin tael veya karsiligi ruh tasi. Ruh birlestiren oz parayla satilmaz; takas edilir, borcla alinir veya ele gecirilir. Tarikat teknigi el yazmasi 50+ gumus. 7. alem bir ustanin tek seferlik hizmeti 10+ altin tael. Bolge farki icin bkz. kaynak_ekonomisi.",
+   "kural": "Yuksek alem savascilar bile paraya ihtiyac duyar. Qi karin doyurmaz, gecis izni almaz, sessizlik satin almaz.",
+   "ruh_tasi": "Qi tasiyan tas. Yetisimciler arasinda ikinci para birimidir; 4. alemden itibaren buyuk alisveris altinla degil ruh tasiyla yapilir. Kenarda neredeyse bulunmaz, altinla alinirsa kat kat pahalidir."
+  },
+  "kaynak_ekonomisi": {
+   "kural": "1-12. alem arasinda guc kaynakla alindigi icin kaynak en degerli maldir. Toprak, maden, ruh damari, bitki vadisi ve canavar avlagi uzerindeki her hak bir guc hakkidir; savaslarin cogu bunlar icindir.",
+   "akis": "Ham kaynak kenardan merkeze akar: dusuk dereceli ot, maden, canavar derisi ve cekirdegi. Rafine urun merkezden kenara akar: hap ve silah. Kenar ucuz satar pahali alir; bu fark tuccarin ekmegidir.",
+   "tuccar_degeri": "Kaynagi bolgeden bolgeye tasiyan kervan ve lonca, yetisimcinin yapamayacagi isi yapar: yolu, gumrugu ve aliciyi bilir. Guclu biri bir loncayi soyabilir ama bir daha o bolgede hap bulamaz. Bu yuzden buyuk loncalar dusuk alemli olsa da ust alemdekilerle masaya oturur. bilgi_ekonomisi > satici_erisimi baglayicidir.",
+   "fiyat_farki": "Ayni hap kenarda merkezdekinin uc ila on kati fiyatina satilir; yuksek dereceleri kenarda hic bulunmaz. Merkezde siradan olan bir esik hapi kenarda bir ailenin uc kusaklik birikimidir.",
+   "yol_riski": "Kaynak tasiyan kervan her haydudun, her kucuk tarikatin ve her ac kalmis ustanin hedefidir. Kervan muhafizligi bu yuzden iyi para eder ve cok olur."
+  },
+  "mesafe_ve_zaman": {
+   "yaya": "Gunde 30-40 li (15-20 km). Kotu havada yarisi.",
+   "atli": "Gunde 100-150 li.",
+   "qi_ile_kosma": "3+ alem: gunde 150-200 li. 5+ alem: gunde 300-500 li, ama Qi tuketir ve iz birakir. 8+ alem havada suzulur, gunde bin li ve uzeri; gorunur ve dikkat ceker. 18+ alem (Bosluk ve ustu) bosluktan gecer, mesafe olcu olmaktan cikar.",
+   "kasabalar_arasi": "2-5 gun. Bolgeler arasi 2-4 hafta. Kita gecisi aylar.",
+   "kural": "Yol bos degildir: haydut, gumruk, karantina, kar, sel, kervan ve kimlik soran devriye."
+  },
+  "mevsim_ve_aclik": {
+   "kural": "Mevsim her sahnede vardir. Kis kitlik demektir; ilkbahar borc toplama zamanidir; hasat sonrasi vergi ve haydut mevsimidir.",
+   "etki": "Aclik NPC davranisini degistirir. Ac bir adam mantikli degildir; korkak bir adam ac oldugunda tehlikelidir."
+  },
+  "tarikat_hiyerarsisi": {
+   "yapi": "Dis ogrenci -> Ic ogrenci -> Cekirdek ogrenci -> Yasli -> Buyuk Yasli / Tarikat Lideri. Basamaklar her yerde aynidir; alem araliklari bolge tavanina gore kayar.",
+   "bolgeye_gore": {
+    "kenar": "Dis 0-1, ic 1-2, cekirdek 2-3, yasli 3, lider 3-4.",
+    "tasra": "Dis 1-2, ic 2-3, cekirdek 4, yasli 5, lider 5-6.",
+    "ic": "Dis 1-2, ic 3, cekirdek 4-5, yasli 5-6, lider 6-7.",
+    "merkez": "Dis 4-5, ic 6-7, cekirdek 8-9, yasli 9-10, lider 11-12.",
+    "koruyucu": "Koruyucu tarikatlar bulunduklari bolgenin bir basamak ustunde durur. bkz. koruyucu_tarikat."
+   },
+   "kural": "Tarikat bir aile degil, bir sirkettir: kaynak kotasi, kayirma, klik savasi, tasfiye.",
+   "yabanci": "Tarikatsiz bir gezginin hicbir korumasi yoktur; oldurulurse kimse sormaz. Tarikat uyesi oldurmek ise kan davasi baslatir.",
+   "borc": "Tarikatlar arasi iliskiler borc ve evlilikle yurur. Bir iyilik on yil sonra tahsil edilir.",
+   "inceleme_adabi": "Tarikat kapisinda gelenin incelenmesi normaldir. Bir tarikat buyugune bakmak ise dogrudan saldiri sayilir."
+  },
+  "koruyucu_tarikat": {
+   "tanim": "Belirli buyukluge ulasmis her devletin bir koruyucu tarikati vardir. Devletin parcasi degil, onunla sozlesmeli ayri bir guctur. Genelde devletin en guclusunden 1-2 alem ustundedir: kenarda lideri 5-6, tasrada 7, icte 8 (tanri duzeyinde hurmet gorur), merkezde lideri/atasi 13-14. alem (Aydinlanma katmani) olabilir.",
+   "aldigi": "Devletin kaynak gelirinden sabit bir pay: ruh damari ve maden hasilati, bitki bahcelerinin ilk toplamasi, canavar cekirdegi vergisi. Cogu sozlesmede her kusak yetenekli cocuklardan ilk secim hakki da vardir.",
+   "verdigi": "Dis guvence. Bolge tavanini asan tehditlere karsilik verir: baska devletin koruyucu tarikati, gelen yabanci yuksek alem, canavar dalgasi, goksel bir felaket.",
+   "karismadigi": "Ic meselelere KARISMAZ: taht kavgasi, veraset, isyan, vergi, hane savasi, kitlik, hanedanin devrilmesi. Hanedan degisirse sozlesme yeni hanedanla surer; tarikat icin fark eden tek sey payin odenmesidir.",
+   "sinir": "Bolge tavaninin altindaki bir tehdit icin kilic cekilmez. Devletin kendi ordusu ve ustalariyla cozebilecegi her sey devletin isidir; cozemezse de devletin isidir.",
+   "tarikatlar_arasi": "Iki devlet savastiginda koruyucu tarikatlar birbirine dogrudan girmez; ordular savasir, tarikatlar izler. Biri dengeyi bozarsa digeri de bozar ve mesele iki tarikatin kan davasina doner. Bu yuzden bozulmasi nadirdir; bozuldugunda bolge yanar.",
+   "pay_odenmezse": "Guvence cekilir. Tarikat intikam almaz, yalnizca geri cekilir ve bunu saklamaz. Komsu devletin koruyucusu bunu ayni mevsim icinde duyar.",
+   "devlet_icin_anlami": "Kral tahtini koruyucuya borclu degildir ama sinirlarini borcludur. Bu yuzden kitlikta bile once tarikatin payi ayrilir, halkin payi sonra.",
+   "icerde": "Koruyucu tarikat da bir sirkettir. Payin bir kismi buyuklerin kendi hanelerine akar; sozlesmeyi buyutmek veya kismak isteyen klikler vardir. Bu gercek NPC kunyelerinde yazilir."
+  },
+  "ordu": {
+   "kural": "Ordular yetisimcilerden olusur. Olumlu asker yetisimciye karsi durmadigi icin devletler askerlerini yetistirir; olumluler yalnizca yardimci birliklerde kalir. Bir devletin askeri gucu, yuksek alemlilerinin sayisi kadar askerlerinin alemiyle de olculur.",
+   "bolgeye_gore": {
+    "kenar": "Erlerin cogu olumlu, secme birlikler 1. alem, subaylar 2, komutan 3-4. Ordu yuzlerce yetisimci ve binlerce olumluden olusur.",
+    "tasra": "Er 1, secme birlik 2-3, subay 3-4, general 5-6. Ordu binlerle olculur.",
+    "ic": "Er 1-2, secme birlik 3-4, subay 4-5, general 6-7. Ordu on binlerle olculur.",
+    "merkez": "Er 3-4, secme birlik 5-6, subay 7-8, general 9-10, maresal 11-12. Ordu yuz binlerle olculur."
+   },
+   "yetistirme": "Askeri yetistirme hizli ve toplu yapilir: standart teknik, kota ile dagitilan hap, zorunlu calisma saatleri. Temel cogunlukla kotu, secme birliklerde siradandir. Bu yuzden bir asker teke tekte ayni alemdeki tarikat ogrencisinden zayiftir; dizilis icinde ustundur.",
+   "dizilis": {
+    "tanim": "Insan formasyonudur ve fark_kapatma_araclari > formasyon kurallari aynen isler: 9, 27, 81 ve 243 kisilik esikler, en fazla 1 alem farki kapatma ve merkez noktasi zayifligi.",
+    "talim": "Arazi formasyonundan farkli olarak savas aninda kurulur ama yillarca talim ister. Bir formasyoncu dizilisin sablonunu yazar; kurmasi askere, isletmesi subaya duser. Ayni birlikte talim gormemis askerle dizilis kurulmaz; kayip veren birlik tamamlanana kadar tam dizilis kuramaz.",
+    "zincir": "Buyuk ordular dizilisleri birbirine baglar. Zincir gucu birlestirmez, dayanikliligi artirir: bir halka coktugunde geri tepme yalnizca o halkayi vurur. Zincirlenmis bir ordu da iki alem ustundeki birine karsi dagilir."
+   },
+   "katmanli_savas": {
+    "kural": "Savas katman katman yapilir. Generaller ve yuksek alemliler karsi tarafin denklerini tutar; ordular kendi alemlerinde birbirine girer. Savasi cogu zaman ordu kazanir, ama katmanini kaybeden taraf bicilir.",
+    "acik_katman": "Dengi tutulmayan bir yuksek alemli, iki alem altindaki bir orduyu dizilis kurulmadan dagitir. Bu yuzden savasin ilk hedefi dusmanin generalini tutmak veya oldurmektir; general sayisi az olan devlet ordusu ne kadar buyuk olursa olsun kaybeder.",
+    "tukenme": "Tek bir yuksek alemli bir orduyu yok edebilir ama bunu yaparken Qi'si tukenir ve o anda kendi alemindeki bir dusmana acik kalir. Buyucu cekirdegini bosaltir, savasci yarim gucle ancak uzatir; ikisi de sinirsiz degildir.",
+    "koruyucu_iliskisi": "Koruyucu tarikatlar bu katmanlarin ustunde durur ve katilmaz. koruyucu_tarikat > tarikatlar_arasi baglayicidir."
+   },
+   "maliyet": "Yetisimci asker pahalidir: aylik hap payi, ruh tasi, teknik ve talim alani. Tasrada bir 3. alem askerin yillik payi bir koyun vergisidir. Bir devletin kaynak gelirinin buyuk kismi orduya gider; koruyucu tarikatin payi ondan once ayrilir.",
+   "maas_kesilirse": "Hap payi kesilen asker yetisimini koruyamaz, bunu bilir ve bekleyemez. Once kacar, sonra birligiyle haydutlasir veya dusmana gecer. Kitlik yili ordu isyani yilidir.",
+   "terhis": "Terhis edilen veya dagilan ordunun yetisimcileri haydut gruplarinin, kervan muhafizlarinin, kucuk tarikatlarin ve parali birliklerin kaynagidir. Talimli oldugu icin haydut da olsa dizilis kurar.",
+   "olumlu_birlikler": "Ikmal, iscilik, kusatma makinesi, gozcu ve garnizon doldurma. Sayilari coktur; olumlu dusman karsisinda is gorur, yetisimci karsisinda engeldir.",
+   "kenar_neden_fethedilmez": "Merkezin tek bir secme birligi kenardaki bir kralligi fethedebilir. Fethedilmemesinin sebebi kenarin kaynagi olmamasi, yolun aylar surmesi ve yetisimci bir birligi kaynaksiz toprakta beslemenin fethin getirisinden pahali olmasidir. Kenar degeri olmadigi icin ozgurdur; icinde bir ruh damari bulundugu gun bu degisir."
+  },
+  "itibar_ve_yuz": {
+   "kural": "Yuz (mianzi) somut bir varliktir. Kamu onunde kucuk dusurulen biri, mantikli olsa bile geri adim atamaz.",
+   "etki": "Bir NPC yalniz kaldiginda pazarlik eder, kalabalik onunde etmez. Tanik sayisi sahnenin sonucunu degistirir.",
+   "yayilma": "Dedikodu hizi: kasaba icinde ayni gun, bolgeye bir hafta, kitaya aylar."
+  },
+  "bilgi_ekonomisi": {
+   "kural": "Bilgi bir maldir. Bedava verilmez; satilir, saklanir veya kasten yanlis verilir.",
+   "kaynaklar": "Han sahibi (ucuz, guvenilmez), dilenci agi (ucuz, genis, gecikmeli), tuccar loncasi (pahali, kesin), tarikat kayitlari (calinmasi gerekir), kehanetci (bedeli omur veya kader).",
+   "dogruluk": "Bilginin dogrulugu tamamen kaynagina baglidir. NPC bildigini soyler: yanlis biliyorsa yanlisi, yalan soylemek istiyorsa yalani aktarir. Anlatici bir bilgiyi dogru veya yanlis olsun diye ayarlamaz ve yanlisi ele vermez.",
+   "satici_erisimi": {
+    "kural": "Tuccarlar ve bilgi saticilari yetisimci hiyerarsisinin disindadir; cok ustun biriyle yuz yuze pazarlik edebilirler.",
+    "bedel_bilinci": "Bunu bedelini bilerek yaparlar. Arkalarinda bir lonca, bir borc, bir koruyucu veya baska bir teminat olmalidir.",
+    "teminatsiz_satici": "Arkasinda hicbir sey olmayan tek bir tuccar, kendisinden cok ustun birine dogrudan fiyat soylemez. Bilgi araciyla, yaziyla veya hediye biciminde ulasir.",
+    "sonuc": "Bu yuzden buyuk bilgi her zaman bir kurumun arkasindan gelir; sokak saticisi buyuk bilgi tasimaz."
+   }
+  },
+  "hukuk_ve_devlet": {
+   "kural": "Devlet kendi bolge tavaninin ustundeki birine karsi hukuk isletemez: kenarda 4, tasrada 6, icte 7, merkezde 12. alem ustu. Ama vergi toplar, yol keser, kimlik sorar ve kalabaligi kullanir. Tavanin ustundeki dis tehdit koruyucu tarikatin isidir; iceride olan her sey devletin.",
+   "pratik": "Guclu bir savasciyi devlet oldurmez; surer, satin alir veya baska bir gucle carpistirir."
+  },
+  "rutbe_ve_guc_uyumu": {
+   "kural": "Bir asalet veya yonetim makami ya YETISIM ya ORDU ile tutulur. Ikisi de yoksa makam fiilen elden gitmistir.",
+   "asgari_sartlar": {
+    "olcu": "T = bolgenin tavani (kenar 4, tasra 6, ic 7, merkez 12). Alem sartlari buna gore okunur. Asker sayilari ordu > bolgeye_gore'deki alemlerle okunur.",
+    "koy_muhtari_kasaba_agasi": "Birkac silahli adam, yerel itibar.",
+    "baron_kucuk_toprak_sahibi": "Bir muhafiz bolugu, T-3 alem bir muhafiz basi, tek yerlesim.",
+    "kont_sehir_hakimi": "Birkac yuz asker, T-2 alem muhafiz komutanlari, vergi bolgesi.",
+    "duk_vali": "Garnizon (binlerle olculur), tabi haneler, T-1 alem komutanlar, saray ile dogrudan hat.",
+    "kral_imparator": "Ordular, T alem sahsi guc veya T alem bagli savascilar ve koruyucu tarikatla gecerli bir sozlesme."
+   },
+   "cokme": "Sartlarini kaybetmis bir makam kagit uzerinde durur ama pratikte islemez: tuccar hesap sorar, komsu hane toprak keser, saray baska birine bakar. Bu durum anlatida ACIKCA gosterilir, gizlenmez.",
+   "yetisimsiz_sahip": "Yetisimci olmayan biri boyle bir makami ancak orduyla, kan bagiyla ve kurulu bir sistemle tutar. Tek basina yasayan, korumasiz, hizmetlilerle cevrili bir 'duk' tutarsizliktir."
+  },
+  "suc_ve_cezasizlik": {
+   "kural": "Hukuk insani degil, mulkiyet ve duzeni korur. Tarikatsiz bir yabanciyi veya sahipsiz bir olumluyu oldurmek, sakatlamak veya soymak pratikte cezasizdir.",
+   "ne_zaman_ceza_cikar": "Zarar goren kisi bir hanenin vergi mukellefi, bir loncanin adami veya bir tarikatin uyesi ise ceza 'adalet' icin degil, zarar goren gucun yuzu ve mali icin kesilir.",
+   "yeralti": "Harac aglari, kanli kumarhaneler, insan/kole ticareti, zehir ve kacak hap pazarlari her buyuk sehirde vardir; yerel muhafizlar ve kucuk haneler bunlarla savasmaz, pay alir.",
+   "yetisimci_imtiyazi": "Bir yetisimcinin bir olumluyu oldurmesi devlet gozunde cinayet degil, olsa olsa tazminat veya asayis sorunudur; birkac gumus tael veya bir ozurle kapanir."
+  },
+  "haber_bozulmasi": {
+   "kural": "Dedikodu mesafe aldikca bozulur. Kasaba disina cikan haberde sayilar buyur, fail karisir, sebep yanlis bilinir veya abartilir.",
+   "sonuc": "Oyuncunun yaptigi bir is baska bir sehirde eksik, carpik veya baska birine mal edilmis halde karsisina cikabilir."
+  }
+ },
+ "ozel_yollar": {
+  "aciklama": "Standart degildir. Yalnizca senaryo karti acikca belirtirse gecerlidir.",
+  "kirik_yol": {
+   "tanim": "Meridyenlerini bilerek yok ederek yukselme girisimi. Tarikat kayitlarinda 'intihar yolu' olarak gecer.",
+   "mantik": "Meridyenler Qi'nin kanallari ve ayni zamanda darbogazidir. Kanallar yok edilir ve savasci hayatta kalirsa bedenin tamami tek bir kanal haline gelir.",
+   "basari_orani": "Denenen her bin kisiden birden azi hayatta kalir. Kalanlar sakat, deli veya sadece et yigini olur.",
+   "avantaj": "Qi cikisinda darbogaz yoktur: patlayici guc, sinirsiz tasima kapasitesi, alem tavaninin zorlanmasi.",
+   "dezavantaj": [
+    "Ince kontrol asiri zordur; kucuk bir hareket cevreyi yikar",
+    "Buyu yolu tamamen kapanir, yalnizca dovus sanatlari mumkundur",
+    "Qi surekli disariya sizar; muhur veya kisitlama olmadan yasanan yer zamanla olur",
+    "Geri donus yoktur"
+   ]
+  },
+  "muhurleme": {
+   "aciklama": "Guclu varliklar kendilerini muhurleyerek sizinti seviyesini bir degere sabitler. Butun olcum yontemleri muhurun gosterdigi degeri okur. Ayrica 21-24. alemdeki varliklar (ozellikle Tanrilar) denklerini olduremedikleri icin birbirini etkisiz birakmak amaciyla muhurleme yontemine basvurur.",
+   "kontrol": "Kisi kendi uzerine kurdugu muhurde bir vana gibi kontrol sahibidir; onu bilerek acabilir. Ancak kontrol KISMIDIR: acilis ani, sizinti miktari ve etki yaricapi tam yonetilemez. Baska bir Tanri veya ust varlik tarafindan vurulan muhur ise tasiyicinin iradesiyle acilmaz.",
+   "guc_kullanimi": "Muhur yalnizca kullanilmayan gucu gizler. Muhur degerinin ustunde kullanilan guc, kullanildigi an o seviyesiyle hissedilir ve okunur. bkz. inceleme_sistemi > muhur_etkilesimi > guc_kullanimi.",
+   "istem_disi_sizinti": "Muhur tasidigi gucten zayifsa tam kapanmaz. Ofke, agir yara, ani refleks hareket, uyku, guclu bir baski ve kavrayis anlarinda istem disi sizar.",
+   "acilisin_etkisi": "Vana acildiginda etki cevreye tasar: tas catlar, hava isinir, alt alemdekiler ayakta duramaz, bazi canlilar olur.",
+   "iz": "Kapatmak anlik degildir; vana kapandiktan sonra bir sure iz kalir ve bu iz okunabilir."
+  }
+ }
+}

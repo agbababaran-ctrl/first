@@ -7,6 +7,7 @@ Oyuncu bir devam bloğu verdi (`murim_gm.md` 7 ve 7.1):
 
 $ARGUMENTS
 
+0. Blokta `kayıt dalı:` satırı varsa ve `oyun/durum.md` yoksa önce `bash scripts/geri_yukle.sh <dal>` çalıştır. Bu komut oyun durumunu ve ajan NPC'lerin hafızasını önceki sohbetin dalından getirir. Başarısız olursa devam et; NPC'ler 3. adımda bloktan yeniden yaratılır.
 1. Bloğu gizli defter olarak kabul et ve `oyun/durum.md` dosyasına aynen yaz.
    - Bloğa yazılmayan hiçbir şey hatırlanmış sayılmaz; eksik olanı evren kurallarına uygun doldur.
    - `oyun/kart.md` yoksa karakter satırından bir kart özeti kur.

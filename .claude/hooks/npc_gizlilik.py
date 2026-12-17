@@ -5,7 +5,8 @@
   okuyamaz, yazamaz, icinde arama yapamaz.
 - npc ajani: yalnizca kurallar/npc_kurallari.md, npc/<id>/ ve
   oyun/npc_kamu/<id>.md (salt okunur) dosyalarina erisir.
-- npc-yaratici: kurallar/, oyun/kart.md ve oyun/npc_kamu/ dosyalarini okur;
+- npc-yaratici: kurallar/ ve oyun/npc_kamu/ dosyalarini okur (senaryo kartini
+  okumaz; NPC'ler oyuncuyu "oyuncu" olarak bilmez);
   yalnizca npc/<id>/ ve oyun/npc_kamu/<id>.md dosyalarina yazar.
 - Her ajan ornegi, ilk dokundugu NPC kimligine baglanir; baska bir NPC'nin
   dosyasina erisemez.
@@ -119,13 +120,13 @@ def main():
         if arac in OKUMA:
             if arac in ("Grep", "Glob") and npc_kapsar(r):
                 reddet("npc-yaratici baska NPC'lerin gizli klasorlerinde arama yapamaz.")
-            if r.startswith("kurallar/") or r == "kurallar" or r == "oyun/kart.md" \
+            if r.startswith("kurallar/") or r == "kurallar" \
                     or r == "oyun/npc_kamu" or r.startswith("oyun/npc_kamu/"):
                 sys.exit(0)
             if r.startswith("npc/") and kimlik:
                 bagla(kok, ajan_id, kimlik)
                 sys.exit(0)
-            reddet("npc-yaratici yalnizca kurallar/, oyun/kart.md, oyun/npc_kamu/ ve kendi npc/<id>/ klasorunu okur.")
+            reddet("npc-yaratici yalnizca kurallar/, oyun/npc_kamu/ ve kendi npc/<id>/ klasorunu okur.")
         # yazma
         if kimlik is None:
             reddet("npc-yaratici yalnizca npc/<id>/ ve oyun/npc_kamu/<id>.md dosyalarina yazar.")

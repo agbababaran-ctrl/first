@@ -13,8 +13,10 @@ GM ana ajandır. Adı olan her NPC'yi kendi alt ajanı oynar ve o ajan yalnızca
 
 ## Komutlar
 
-- **Senaryo kartı yapıştırmak:** Yeni oyun başlatır. Varsa eski oyun `arsiv/` klasörüne taşınır.
-- **`/ozet`:** Yeni bir sohbete taşımak için `/devam` bloğu üretir.
+- **Senaryo kartı** (`senaryo: ... başlat`, şablonu `murim_gm.md` bölüm 9'da): Yeni oyun başlatır. Varsa eski oyun `arsiv/` klasörüne taşınır.
+- **`/durum`, `/defter`:** Karakterin bildiklerini gösterir.
+- **`/atla <süre>`:** Zamanı ilerletir. Ajan NPC'ler bu süreyi kendileri yaşar.
+- **`/kayıt`:** Gizli defteri, başında `/devam` olan bir DURUM bloğu olarak verir. Yeni sohbete aynen yapıştırırsın.
 - **`/devam <blok>`:** Oyuna bloktan devam eder. NPC hafızaları `npc/` klasöründe durduğu için NPC'ler kaldıkları yerden sürer.
 
 ## Yapı
@@ -22,7 +24,8 @@ GM ana ajandır. Adı olan her NPC'yi kendi alt ajanı oynar ve o ajan yalnızca
 | Yol | İçerik |
 |---|---|
 | `CLAUDE.md` | GM talimatı |
-| `kurallar/` | `murim_gm.md`, `murim_gm_ek.md`, `murim_evren.json` (v5.1.1, ek işlenmiş), `npc_kurallari.md` (NPC ajanlarına verilen özet) |
+| `kurallar/` | `murim_gm.md` (ek işlenmiş), `murim_evren.json` (v5.1.1, ek işlenmiş), `npc_kurallari.md` (NPC ajanlarına verilen özet) |
+| `.claude/commands/` | `/durum`, `/defter`, `/atla`, `/kayıt`, `/devam` |
 | `.claude/agents/npc.md` | NPC'yi oynayan ajan |
 | `.claude/agents/npc-yaratici.md` | Yeni NPC'yi yaratan ajan |
 | `.claude/hooks/npc_gizlilik.py` | GM'in `npc/` klasörüne erişimini engeller; her NPC ajanını yalnızca kendi dosyalarına bağlar |
